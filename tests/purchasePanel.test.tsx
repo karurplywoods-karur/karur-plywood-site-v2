@@ -24,8 +24,11 @@ t('price block comes BEFORE the variant buttons (visible without scrolling)', ()
   assert.ok(adhesive.indexOf('price-box') > -1 && adhesive.indexOf('price-box') < adhesive.indexOf('variant-block'));
   assert.ok(adhesive.includes('228.74'), 'default (cheapest) variant price shown');
 });
-t('adhesive heading says "Pack size", not "Thickness"', () => {
-  assert.match(adhesive, />Pack size</); assert.doesNotMatch(adhesive, />Thickness</);
+t('adhesive: ONE picker called "Pack size" (not "Thickness")', () => {
+  assert.match(adhesive, /Pack size/); assert.doesNotMatch(adhesive, /Thickness/);
 });
-t('plywood heading says "Thickness / Size"', () => assert.match(plywood, />Thickness \/ Size</));
+t('plywood where only thickness differs: "Thickness" picker + size shown once as a plain detail (no combined label)', () => {
+  assert.match(plywood, /Thickness/); assert.match(plywood, /<b>Size:<\/b> 8x4 ft/);
+  assert.doesNotMatch(plywood, /Thickness \/ Size/);
+});
 console.log(`\n${n} panel checks passed`);

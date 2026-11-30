@@ -5,21 +5,12 @@ import { useRouter } from 'next/navigation';
 import { useCart } from '@/lib/CartContext';
 import { CONTACT } from '@/lib/contact';
 import type { Product, ProductVariant } from '@/lib/types';
+import { buildPicker, selectValue, valueState, displayValue } from '@/lib/variantPicker';
 
 function variantLabel(variant: ProductVariant) {
   return [variant.thickness, variant.size, variant.grade, variant.finish, variant.color, variant.pack_size]
     .filter(Boolean)
     .join(' / ') || variant.sku;
-}
-
-// "Thickness" for plywood, "Pack size" for adhesives, "Thickness / Size" when both vary…
-const VARIANT_FIELDS: [keyof ProductVariant, string][] = [
-  ['thickness', 'Thickness'], ['size', 'Size'], ['grade', 'Grade'],
-  ['finish', 'Finish'], ['color', 'Colour'], ['pack_size', 'Pack size'],
-];
-function variantHeading(variants: ProductVariant[]) {
-  const used = VARIANT_FIELDS.filter(([k]) => variants.some(v => !!v[k])).map(([, label]) => label);
-  return used.length ? used.join(' / ') : 'Options';
 }
 
 function formatPrice(value: number | null | undefined) {
@@ -35,6 +26,7 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
   );
   const [selectedId, setSelectedId] = useState(() => variants.find(v => v.is_default)?.id || variants[0]?.id || '');
   const selected = variants.find(v => v.id === selectedId);
+  const picker = useMemo(() => buildPicker(variants), [variants]);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -80,19 +72,57 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
 
       {variants.length > 0 && (
         <div className="variant-block">
-          <div className="panel-label">{variantHeading(variants)}</div>
-          <div className="variant-grid">
-            {variants.map(variant => (
-              <button
-                key={variant.id}
-                type="button"
-                onClick={() => setSelectedId(variant.id)}
-                className={`variant-btn${variant.id === selectedId ? ' variant-btn--active' : ''}`}
-              >
-                <span>{variantLabel(variant)}</span>
-              </button>
-            ))}
-          </div>
+          {/* One row of buttons per attribute that actually differs (Thickness, Size, Pack size…) */}
+          {picker.groups.map(group => (
+            <div className="variant-group" key={group.field} role="radiogroup" aria-label={group.label}>
+              <div className="panel-label">
+                {group.label}
+                {selected && <span className="panel-selected">: {displayValue((selected[group.field] || '').toString().trim())}</span>}
+              </div>
+              <div className="variant-grid">
+                {group.values.map(value => {
+                  const active = !!selected && (selected[group.field] || '').toString().trim() === value;
+                  const state = selected ? valueState(variants, selected, group.field, value) : 'ok';
+                  return (
+                    <button
+                      key={value || 'standard'}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      title={state === 'switch' ? 'Also changes your other selections' : state === 'out' ? 'Out of stock' : undefined}
+                      onClick={() => {
+                        if (!selected) return;
+                        const next = selectValue(variants, selected, group.field, value);
+                        if (next) setSelectedId(next.id);
+                      }}
+                      className={`variant-btn${active ? ' variant-btn--active' : ''}${state === 'out' ? ' variant-btn--out' : ''}${state === 'switch' && !active ? ' variant-btn--switch' : ''}`}
+                    >
+                      <span>{displayValue(value)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+          {/* Attributes that are the same for every variant: shown once, not as buttons */}
+          {picker.fixed.length > 0 && (
+            <div className="variant-fixed">
+              {picker.fixed.map(f => <span key={f.field}><b>{f.label}:</b> {f.value}</span>)}
+            </div>
+          )}
+
+          {/* Several variants with nothing to tell them apart → one button per variant (old behaviour) */}
+          {picker.fallbackList && (
+            <div className="variant-grid">
+              {variants.map(variant => (
+                <button key={variant.id} type="button" onClick={() => setSelectedId(variant.id)}
+                  className={`variant-btn${variant.id === selectedId ? ' variant-btn--active' : ''}`}>
+                  <span>{variantLabel(variant)}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -134,11 +164,30 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
           color: #6B7280;
           margin-bottom: 10px;
         }
+        .variant-block { display: flex; flex-direction: column; gap: 16px; }
+        .panel-selected {
+          color: #0B2447;
+          letter-spacing: 0;
+          text-transform: none;
+          font-weight: 700;
+          font-size: 12.5px;
+        }
         .variant-grid {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
         }
+        .variant-fixed {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px 16px;
+          font-family: 'Inter', sans-serif;
+          font-size: 12.5px;
+          color: #4B5563;
+        }
+        .variant-fixed b { color: #6B7280; font-weight: 600; }
+        .variant-btn--out { opacity: 0.55; text-decoration: line-through; }
+        .variant-btn--switch { border-style: dashed; }
         .variant-btn {
           min-height: 42px;
           border: 1.5px solid #E5E1DC;
@@ -246,9 +295,6 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
           margin-top: -2px;
         }
         .btn-add-to-cart:disabled, .btn-buy-now:disabled { opacity: 0.5; cursor: not-allowed; }
-        @media(max-width: 560px) {
-          .variant-grid { grid-template-columns: 1fr; }
-        }
       `}</style>
     </div>
   );

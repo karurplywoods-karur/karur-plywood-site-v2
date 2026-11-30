@@ -12,6 +12,16 @@ function variantLabel(variant: ProductVariant) {
     .join(' / ') || variant.sku;
 }
 
+// "Thickness" for plywood, "Pack size" for adhesives, "Thickness / Size" when both vary…
+const VARIANT_FIELDS: [keyof ProductVariant, string][] = [
+  ['thickness', 'Thickness'], ['size', 'Size'], ['grade', 'Grade'],
+  ['finish', 'Finish'], ['color', 'Colour'], ['pack_size', 'Pack size'],
+];
+function variantHeading(variants: ProductVariant[]) {
+  const used = VARIANT_FIELDS.filter(([k]) => variants.some(v => !!v[k])).map(([, label]) => label);
+  return used.length ? used.join(' / ') : 'Options';
+}
+
 function formatPrice(value: number | null | undefined) {
   return value ? `Rs.${value.toLocaleString('en-IN')}` : 'Contact for price';
 }
@@ -48,24 +58,6 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
 
   return (
     <div className="purchase-panel">
-      {variants.length > 0 && (
-        <div className="variant-block">
-          <div className="panel-label">Thickness</div>
-          <div className="variant-grid">
-            {variants.map(variant => (
-              <button
-                key={variant.id}
-                type="button"
-                onClick={() => setSelectedId(variant.id)}
-                className={`variant-btn${variant.id === selectedId ? ' variant-btn--active' : ''}`}
-              >
-                <span>{variantLabel(variant)}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
       <div className="price-box">
         {hasMrp && (
           <div className="mrp-row">
@@ -85,6 +77,24 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
           <div className="saving">You save Rs.{(mrp - price).toLocaleString('en-IN')} on this order</div>
         )}
       </div>
+
+      {variants.length > 0 && (
+        <div className="variant-block">
+          <div className="panel-label">{variantHeading(variants)}</div>
+          <div className="variant-grid">
+            {variants.map(variant => (
+              <button
+                key={variant.id}
+                type="button"
+                onClick={() => setSelectedId(variant.id)}
+                className={`variant-btn${variant.id === selectedId ? ' variant-btn--active' : ''}`}
+              >
+                <span>{variantLabel(variant)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="actions">
         <div className="qty-row">

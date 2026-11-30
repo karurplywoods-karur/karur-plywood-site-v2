@@ -182,6 +182,9 @@ export async function POST(req: NextRequest) {
     // ── 2. create variants (bulk, with per-row fallback) ─────
     type VRow = { group: typeof groups[number]; v: VariantData; payload: Record<string, any> };
     const vrows: VRow[] = [];
+    // Cheapest variant first → it becomes the default, so the product card price
+    // (cheapest) matches what the product page opens on; buttons read small → large.
+    groups.forEach(g => g.variants.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity)));
     groups.forEach(g => {
       const pid = productIdByGroup.get(g);
       if (pid == null) return;

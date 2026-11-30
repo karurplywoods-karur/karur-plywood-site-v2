@@ -86,6 +86,43 @@ export async function getBrands(): Promise<{ id: string | number; name: string; 
   return data || [];
 }
 
+// ── CATEGORY LANDING PAGE HELPERS ───────────────────────
+// Products shown on /category/[slug] (the category itself + its sub-categories).
+export async function getProductsForCategoryIds(
+  categoryIds: (string | number)[],
+  limit = 12,
+): Promise<{ products: Product[]; total: number }> {
+  if (!categoryIds.length) return { products: [], total: 0 };
+  const { data, error, count } = await supabase
+    .from('products')
+    .select(PRODUCT_SELECT, { count: 'exact' })
+    .in('category_id', categoryIds)
+    .eq('in_stock', true)
+    .eq('type', 'project')
+    .order('sort_order', { ascending: true })
+    .limit(limit);
+  if (error) { console.error(error); return { products: [], total: 0 }; }
+  return { products: (data as Product[]) || [], total: count ?? (data?.length || 0) };
+}
+
+// Only brands that actually have products in these categories (not every brand in the store).
+export async function getBrandsForCategoryIds(categoryIds: (string | number)[]) {
+  if (!categoryIds.length) return [];
+  const { data, error } = await supabase
+    .from('products')
+    .select('brand_id')
+    .in('category_id', categoryIds)
+    .eq('in_stock', true)
+    .eq('type', 'project')
+    .not('brand_id', 'is', null)
+    .limit(2000);
+  if (error) { console.error(error); return []; }
+  const ids = new Set((data || []).map((r: any) => String(r.brand_id)));
+  if (!ids.size) return [];
+  const brands = await getBrands();
+  return brands.filter(b => ids.has(String(b.id)));
+}
+
 export async function getBrandBySlug(slug: string) {
   const { data } = await supabase.from('brands').select('*').eq('slug', slug).maybeSingle();
   return data;

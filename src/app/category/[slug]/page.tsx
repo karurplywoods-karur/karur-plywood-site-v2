@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { supabase } from '@/lib/db';
-import { getBrands } from '@/lib/products';
+import { getBrandsForCategoryIds, getProductsForCategoryIds } from '@/lib/products';
+import ProductCard from '@/components/ProductCard';
 
 const SITE_URL = 'https://www.karurplywood.co.in';
 
@@ -45,9 +46,12 @@ export default async function CategoryPage({ params }: { params: { slug: string 
   const category = await getCategoryBySlug(params.slug);
   if (!category) notFound();
 
-  const [subcategories, brands] = await Promise.all([
-    getSubcategories(category.id),
-    getBrands(),
+  const subcategories = await getSubcategories(category.id);
+  // products + brands are scoped to THIS category (and its sub-categories)
+  const categoryIds = [category.id, ...subcategories.map((s: any) => s.id)];
+  const [{ products, total }, brands] = await Promise.all([
+    getProductsForCategoryIds(categoryIds, 12),
+    getBrandsForCategoryIds(categoryIds),
   ]);
 
   const subWithCounts = await Promise.all(
@@ -125,7 +129,24 @@ export default async function CategoryPage({ params }: { params: { slug: string 
         </section>
       )}
 
-      {/* ── Top brands ── */}
+      {/* ── Products in this category ── */}
+      <section className="cat-pad" style={{ maxWidth: 1280, margin: '0 auto', padding: '36px 48px 8px' }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 20 }}>
+          <h2 className="cat-section-title">{category.name.toUpperCase()} PRODUCTS</h2>
+          {total > 0 && <Link href={`/products?category=${category.slug}`} className="cat-view-all">View All {total} →</Link>}
+        </div>
+        {products.length > 0 ? (
+          <div className="cat-prod-grid">
+            {products.map(p => <ProductCard key={p.id} product={p} />)}
+          </div>
+        ) : (
+          <div style={{ background: '#FFFFFF', border: '1px solid #E5E1DC', borderRadius: 10, padding: '28px 20px', textAlign: 'center', fontFamily: "'Inter',sans-serif", color: '#6B7280', fontSize: 14 }}>
+            No {category.name.toLowerCase()} listed online yet. <Link href="/products" style={{ color: '#F07316', fontWeight: 600 }}>Browse all products</Link> or ask us on WhatsApp — we may still stock it.
+          </div>
+        )}
+      </section>
+
+      {/* ── Top brands (only brands that have products in this category) ── */}
       {brands.length > 0 && (
         <section className="cat-pad" style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 48px 48px' }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 18 }}>
@@ -134,7 +155,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
           </div>
           <div className="cat-brand-row">
             {brands.slice(0, 8).map(b => (
-              <div key={b.slug} className="cat-brand-chip">{b.name}</div>
+              <Link key={b.slug} href={`/brands/${b.slug}`} className="cat-brand-chip" style={{ textDecoration: 'none' }}>{b.name}</Link>
             ))}
           </div>
         </section>
@@ -191,6 +212,8 @@ export default async function CategoryPage({ params }: { params: { slug: string 
         .cat-sub-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; color: #6B7280; }
         .cat-sub-arrow { color: #F07316; font-weight: 700; }
 
+        .cat-prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+        @media (max-width: 560px) { .cat-prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
         .cat-brand-row { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 10px; }
         .cat-brand-chip { flex: 0 0 150px; height: 74px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 8px; font-family: 'Inter',sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; color: #0B2447; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
         .cat-brand-chip:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 12px 24px rgba(11,36,71,0.12); border-color: rgba(240,115,22,0.4); }

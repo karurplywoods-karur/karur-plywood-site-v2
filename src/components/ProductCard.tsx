@@ -8,6 +8,7 @@ import { getProductBadge } from '@/lib/badges';
 import { useCart } from '@/lib/CartContext';
 import ProductImagePlaceholder from '@/components/ProductImagePlaceholder';
 import WishlistButton from '@/components/WishlistButton';
+import { getDiscountInfo, discountLabel } from '@/lib/pricing';
 
 interface Props {
   product: Product;
@@ -27,7 +28,11 @@ export default function ProductCard({ product, cartItem: cartItemProp, onAdd, on
   const [addedFlash, setAddedFlash] = useState(false);
 
   const hasMRP = product.mrp && product.price && product.mrp > product.price;
-  const discount = hasMRP ? Math.round(((product.mrp! - product.price!) / product.mrp!) * 100) : null;
+  // "Up to X% OFF" when this product's variants have different discounts
+  const discountInfo = getDiscountInfo(product as any);
+  const discountText = discountLabel(discountInfo);
+  // Only say "From" when the price shown really is the cheapest variant price
+  const showFrom = discountInfo.hasRange && product.price === discountInfo.fromPrice;
 
   const handleAdd = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
@@ -61,9 +66,9 @@ export default function ProductCard({ product, cartItem: cartItemProp, onAdd, on
           </div>
         )}
         {/* Discount */}
-        {discount && discount > 0 && (
+        {discountText && (
           <div style={{ position:'absolute', top:8, left:8, background:'#16a34a', color:'#fff', borderRadius:3, padding:'2px 7px', fontSize:10, fontWeight:700, fontFamily:'var(--f-ui)', letterSpacing:'.05em', zIndex:2 }}>
-            {discount}% OFF
+            {discountText}
           </div>
         )}
         {qty > 0 && <div className="pc-qty-indicator">{qty}</div>}
@@ -88,6 +93,7 @@ export default function ProductCard({ product, cartItem: cartItemProp, onAdd, on
         {/* Price */}
         {product.price ? (
           <div className="pc-price-row">
+            {showFrom && <span className="pc-unit" style={{ marginRight: 4 }}>From</span>}
             <span className="pc-price">₹{product.price.toLocaleString('en-IN')}</span>
             {product.unit && <span className="pc-unit">/ {product.unit}</span>}
             {hasMRP && <span className="pc-mrp">₹{product.mrp!.toLocaleString('en-IN')}</span>}

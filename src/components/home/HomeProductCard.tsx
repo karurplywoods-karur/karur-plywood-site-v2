@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/lib/types';
 import { useCart } from '@/lib/CartContext';
+import { getDiscountInfo, discountLabel } from '@/lib/pricing';
 
 export default function HomeProductCard({ product }: { product: Product }) {
   const { items, add, inc, dec } = useCart();
@@ -14,7 +15,9 @@ export default function HomeProductCard({ product }: { product: Product }) {
   const [flash, setFlash] = useState(false);
 
   const hasMRP = !!(product.mrp && product.price && product.mrp > product.price);
-  const discount = hasMRP ? Math.round(((product.mrp! - product.price!) / product.mrp!) * 100) : 0;
+  const discountInfo = getDiscountInfo(product as any);
+  const discountText = discountLabel(discountInfo);
+  const showFrom = discountInfo.hasRange && product.price === discountInfo.fromPrice;
   const brand = product.brands?.name || product.brand || null;
   const spec = product.thickness || product.size || null;
   const inStock = product.in_stock !== false;
@@ -33,7 +36,7 @@ export default function HomeProductCard({ product }: { product: Product }) {
         ) : (
           <span className="hp-pcard-noimg">{product.categories?.icon || '📦'}</span>
         )}
-        {discount > 0 && <span className="hp-pcard-off">{discount}% OFF</span>}
+        {discountText && <span className="hp-pcard-off">{discountText}</span>}
       </Link>
       <div className="hp-pcard-body">
         {brand && <div className="hp-pcard-brand">{brand}</div>}
@@ -41,6 +44,7 @@ export default function HomeProductCard({ product }: { product: Product }) {
         {spec && <div className="hp-pcard-spec">{spec}</div>}
         {product.price ? (
           <div className="hp-pcard-price">
+            {showFrom && <span className="hp-pcard-unit" style={{ marginRight: 4 }}>From</span>}
             <span className="hp-pcard-sell">₹{product.price.toLocaleString('en-IN')}</span>
             {product.unit && <span className="hp-pcard-unit">/ {product.unit}</span>}
             {hasMRP && <span className="hp-pcard-mrp">₹{product.mrp!.toLocaleString('en-IN')}</span>}

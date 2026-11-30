@@ -13,6 +13,7 @@ import ProductReviews from '@/components/ProductReviews';
 import ProductImageGallery from '@/components/ProductImageGallery';
 import WishlistButton from '@/components/WishlistButton';
 import { CONTACT } from '@/lib/contact';
+import { getDiscountInfo, discountLabel, pickBulletPoints } from '@/lib/pricing';
 
 const SITE_URL = 'https://www.karurplywood.co.in';
 
@@ -63,9 +64,9 @@ export default async function ProductDetailPage({ params }: { params: { id: stri
   const badge = getProductBadge(product as any);
   const brandName = (product as any).brands?.name;
 
-  const discount = product.mrp && product.price
-    ? Math.round(((product.mrp - product.price) / product.mrp) * 100)
-    : null;
+  // "Up to 24% OFF" when variants have different discounts, exact "18% OFF" when they all match
+  const discountInfo = getDiscountInfo(product as any);
+  const discountText = discountLabel(discountInfo);
 
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -89,6 +90,8 @@ export default async function ProductDetailPage({ params }: { params: { id: stri
     .split(/(?<=[.!?])\s+/)
     .map(s => s.trim())
     .filter(s => s.length > 3);
+  // Editable key points (Admin → Edit product). Empty → fall back to the automatic bullets.
+  const bulletPoints = pickBulletPoints((product as any).key_points, product.description, 5);
 
   return (
     <>
@@ -151,12 +154,12 @@ export default async function ProductDetailPage({ params }: { params: { id: stri
                     : product.in_stock !== false
                     ? <span style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#16a34a', padding: '4px 12px', borderRadius: 20, fontSize: 11, fontWeight: 700, fontFamily: "'Inter',sans-serif", letterSpacing: '.06em' }}>✓ In Stock</span>
                     : <span style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', padding: '4px 12px', borderRadius: 20, fontSize: 11, fontWeight: 700, fontFamily: "'Inter',sans-serif", letterSpacing: '.06em' }}>Out of Stock</span>}
-                  {discount && discount > 0 && <span style={{ background: '#fff7ed', border: '1px solid #fed7aa', color: '#F07316', padding: '4px 12px', borderRadius: 20, fontSize: 11, fontWeight: 700, fontFamily: "'Inter',sans-serif" }}>{discount}% OFF</span>}
+                  {discountText && <span style={{ background: '#fff7ed', border: '1px solid #fed7aa', color: '#F07316', padding: '4px 12px', borderRadius: 20, fontSize: 11, fontWeight: 700, fontFamily: "'Inter',sans-serif" }}>{discountText}</span>}
                 </div>
 
-                {descSentences.length > 0 && (
+                {bulletPoints.length > 0 && (
                   <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px', display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    {descSentences.slice(0, 5).map((s, i) => (
+                    {bulletPoints.map((s, i) => (
                       <li key={i} style={{ display: 'flex', gap: 8, fontSize: 13.5, color: '#4B5563', lineHeight: 1.5 }}>
                         <span style={{ color: '#F07316', flexShrink: 0 }}>◈</span>{s}
                       </li>

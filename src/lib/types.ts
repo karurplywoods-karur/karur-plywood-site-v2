@@ -52,6 +52,8 @@ export interface Product {
   brand_id?: string | number | null;
   brand?: string | null;        // legacy text field in DB alongside brand_id FK
   description: string;
+  /** Short bullets under the product name (editable in admin). Empty → automatic bullets from description. */
+  key_points?: string[] | null;
   image_url: string;
   price: number | null;
   mrp: number | null;           // added by PRODUCTS_SCHEMA_FIX.sql

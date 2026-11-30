@@ -5,6 +5,7 @@
 // (execute re-parses the file itself — it never trusts the browser).
 
 import { supabaseAdmin } from '@/lib/db';
+import { normalizeKeyPoints, MAX_KEY_POINTS } from '@/lib/pricing';
 
 export const STOCK_STATUSES = ['in_stock', 'low_stock', 'out_of_stock', 'made_to_order'] as const;
 export const MAX_ROWS = 500;
@@ -42,6 +43,7 @@ const HEADER_ALIASES: Record<string, string> = {
   category_name: 'category', category_slug: 'category', category: 'category',
   brand_name: 'brand', brand_slug: 'brand', brand: 'brand',
   description: 'description', desc: 'description',
+  key_points: 'key_points', keypoints: 'key_points', key_point: 'key_points', highlights: 'key_points', features: 'key_points', bullets: 'key_points',
   unit: 'unit', image: 'image_url', image_url: 'image_url', photo: 'image_url',
   thickness: 'thickness', size: 'size', grade: 'grade', finish: 'finish', color: 'color', colour: 'color',
   pack_size: 'pack_size', pack: 'pack_size',
@@ -148,6 +150,7 @@ export interface ProductGroup {
   category_id: any; category_name: string;
   brand_id: any; brand_name: string;
   description: string; unit: string; image_url: string;
+  key_points: string[];
   existing_id: any | null;
   variants: VariantData[]; // only valid, de-duplicated variants
 }
@@ -251,6 +254,11 @@ export function buildCatalog(records: RawRecord[], ctx: Ctx, opts: BuildOpts = {
       variant: variantLabel, price: priceN, mrp: mrpN, action: '',
     };
 
+    // key points: separated by "|" — at most MAX_KEY_POINTS are kept
+    if (d.key_points && d.key_points.split(/\r?\n|\|/).map(x => x.trim()).filter(Boolean).length > MAX_KEY_POINTS) {
+      warnings.push(`Only the first ${MAX_KEY_POINTS} key points are kept`);
+    }
+
     if (errors.length) { report.status = 'error'; reports.push(report); continue; }
 
     // group by product name
@@ -262,6 +270,7 @@ export function buildCatalog(records: RawRecord[], ctx: Ctx, opts: BuildOpts = {
         name, category_id: cat!.id, category_name: cat!.name,
         brand_id: brand?.id ?? null, brand_name: brand?.name || '',
         description: d.description || '', unit: d.unit || '', image_url: d.image_url || '',
+        key_points: normalizeKeyPoints(d.key_points || ''),
         existing_id: existing?.id ?? null, variants: [],
       };
       groups.set(gKey, g);
@@ -270,6 +279,7 @@ export function buildCatalog(records: RawRecord[], ctx: Ctx, opts: BuildOpts = {
       if (!g.description && d.description) g.description = d.description;
       if (!g.unit && d.unit) g.unit = d.unit;
       if (!g.image_url && d.image_url) g.image_url = d.image_url;
+      if (!g.key_points.length && d.key_points) g.key_points = normalizeKeyPoints(d.key_points);
       if (!g.brand_name && brand) { g.brand_id = brand.id; g.brand_name = brand.name; }
     }
     report.action = g.existing_id != null ? 'add to existing' : 'new product';

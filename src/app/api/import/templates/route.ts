@@ -21,13 +21,13 @@ export async function GET() {
   const cat2 = cats?.[1]?.name || cat1;
   const brand = brands?.[0]?.name || '';
 
-  const header = 'product_name,category,brand,description,unit,image_url,thickness,size,grade,finish,color,pack_size,price,mrp,stock_quantity,stock_status';
+  const header = 'product_name,category,brand,description,key_points,unit,image_url,thickness,size,grade,finish,color,pack_size,price,mrp,stock_quantity,stock_status';
   const lines = [
     // same product_name on several rows = ONE product with several variants
-    [ 'Marine Plywood', cat1, brand, 'ISI certified BWP grade marine plywood', 'per sheet', '', '12mm', '8x4 ft', 'BWP', '', '', '1 sheet', '2200', '2500', '30', 'in_stock' ],
-    [ 'Marine Plywood', cat1, '', '', '', '', '19mm', '8x4 ft', 'BWP', '', '', '1 sheet', '3200', '3500', '50', 'in_stock' ],
-    [ 'Marine Plywood', cat1, '', '', '', '', '25mm', '8x4 ft', 'BWP', '', '', '1 sheet', '4500', '5000', '5', 'low_stock' ],
-    [ 'Soft Close Hinge', cat2, brand, 'Hydraulic soft close hinge', 'per piece', '', '', '', '', '', '', '1 piece', '85', '95', '200', 'in_stock' ],
+    [ 'Marine Plywood', cat1, brand, 'ISI certified BWP grade marine plywood', 'ISI certified|BWP grade waterproof|Termite resistant', 'per sheet', '', '12mm', '8x4 ft', 'BWP', '', '', '1 sheet', '2200', '2500', '30', 'in_stock' ],
+    [ 'Marine Plywood', cat1, '', '', '', '', '', '19mm', '8x4 ft', 'BWP', '', '', '1 sheet', '3200', '3500', '50', 'in_stock' ],
+    [ 'Marine Plywood', cat1, '', '', '', '', '', '25mm', '8x4 ft', 'BWP', '', '', '1 sheet', '4500', '5000', '5', 'low_stock' ],
+    [ 'Soft Close Hinge', cat2, brand, 'Hydraulic soft close hinge', 'Soft close mechanism|Easy to install', 'per piece', '', '', '', '', '', '', '1 piece', '85', '95', '200', 'in_stock' ],
   ].map(r => r.map(q).join(','));
 
   // BOM so Excel opens it with the right encoding

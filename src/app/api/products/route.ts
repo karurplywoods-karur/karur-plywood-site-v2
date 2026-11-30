@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabase, supabaseAdmin } from '@/lib/db';
 import { getAdminSession } from '@/lib/auth';
 import { PRODUCT_SELECT } from '@/lib/products';
+import { normalizeKeyPoints } from '@/lib/pricing';
 
 function toNullableNumber(value: unknown) {
   if (value === '' || value === null || value === undefined) return null;
@@ -53,6 +54,12 @@ export async function GET(req: NextRequest) {
 }
 
 // POST /api/products — admin only
+
+// key_points column may not exist yet (migration 20261201_product_key_points.sql).
+// Empty list → silently skip it; real points → tell the admin to run the migration.
+const KP_HINT = 'The products.key_points column is missing. Run supabase/migrations/20261201_product_key_points.sql in the Supabase SQL Editor, then try again.';
+const isKeyPointsColumnError = (m?: string) => /key_points/i.test(m || '');
+
 export async function POST(req: NextRequest) {
   const session = await getAdminSession();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -74,9 +81,8 @@ export async function POST(req: NextRequest) {
     .slice(0, 80);
   const slug = `${baseSlug}-${Date.now().toString(36)}`;
 
-  const { data, error } = await supabaseAdmin
-    .from('products')
-    .insert([{
+  const keyPoints = normalizeKeyPoints(body.key_points);
+  const row: Record<string, any> = {
       slug,
       name,
       category_id: category_id || null,
@@ -89,9 +95,16 @@ export async function POST(req: NextRequest) {
       in_stock: in_stock ?? true,
       is_active: in_stock ?? true,   // keep legacy column in sync
       sort_order: toNullableNumber(sort_order) ?? 0,
-    }])
-    .select()
-    .single();
+      key_points: keyPoints,
+  };
+
+  let res = await supabaseAdmin.from('products').insert([row]).select().single();
+  if (res.error && isKeyPointsColumnError(res.error.message)) {
+    if (keyPoints.length > 0) return NextResponse.json({ error: res.error.message, hint: KP_HINT }, { status: 500 });
+    delete row.key_points;
+    res = await supabaseAdmin.from('products').insert([row]).select().single();
+  }
+  const { data, error } = res;
 
   if (error) {
     return NextResponse.json({

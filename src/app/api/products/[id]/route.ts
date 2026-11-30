@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin as supabase } from '@/lib/db';
 import { getAdminSession } from '@/lib/auth';
 import { PRODUCT_SELECT } from '@/lib/products';
+import { normalizeKeyPoints } from '@/lib/pricing';
 
 function toNullableNumber(value: unknown) {
   if (value === '' || value === null || value === undefined) return null;
@@ -59,6 +60,10 @@ export async function GET(
   });
 }
 
+// key_points column may not exist yet (migration 20261201_product_key_points.sql).
+const KP_HINT = 'The products.key_points column is missing. Run supabase/migrations/20261201_product_key_points.sql in the Supabase SQL Editor, then try again.';
+const isKeyPointsColumnError = (m?: string) => /key_points/i.test(m || '');
+
 export async function PATCH(
   req: Request,
   { params }: { params: { id: string } }
@@ -82,6 +87,7 @@ export async function PATCH(
   }
   if ('category_id' in body) payload.category_id = body.category_id || null;
   if ('description' in body) payload.description = body.description || '';
+  if ('key_points' in body) payload.key_points = normalizeKeyPoints(body.key_points);
   if ('image_url' in body) payload.image_url = body.image_url || '';
   if ('image_urls' in body) payload.image_urls = Array.isArray(body.image_urls) ? body.image_urls.filter(Boolean) : [];
   if ('type' in body) payload.type = body.type;
@@ -104,12 +110,15 @@ export async function PATCH(
     return NextResponse.json({ error: 'No product fields supplied.' }, { status: 400 });
   }
 
-  const { data, error } = await supabase
-    .from('products')
-    .update(payload)
-    .eq('id', params.id)
-    .select(PRODUCT_SELECT)
-    .single();
+  let res = await supabase.from('products').update(payload).eq('id', params.id).select(PRODUCT_SELECT).single();
+  if (res.error && isKeyPointsColumnError(res.error.message) && 'key_points' in payload) {
+    const wanted = payload.key_points as string[];
+    if (wanted.length > 0) return NextResponse.json({ error: res.error.message, hint: KP_HINT }, { status: 500 });
+    delete payload.key_points; // nothing to save → don't block ordinary edits
+    if (Object.keys(payload).length === 0) return NextResponse.json({ ok: true });
+    res = await supabase.from('products').update(payload).eq('id', params.id).select(PRODUCT_SELECT).single();
+  }
+  const { data, error } = res;
 
   if (error) {
     return NextResponse.json({

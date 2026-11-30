@@ -18,7 +18,7 @@ interface PreviewResult {
 }
 interface ImportResult {
   success: boolean; products_created: number; products_updated: number;
-  variants_created: number; skipped: number; prices_rounded?: boolean; created_categories?: number; created_brands?: number;
+  variants_created: number; skipped: number; prices_rounded?: boolean; key_points_skipped?: boolean; created_categories?: number; created_brands?: number;
   errors: { row: number | string; error: string }[];
   rollback: { product_ids: any[]; variant_ids: any[]; category_ids: any[]; brand_ids: any[] };
 }
@@ -128,7 +128,7 @@ export default function CatalogImport({ onSuccess }: { onSuccess?: () => void })
           <div style={{ fontSize: 12, color: '#9A8070', lineHeight: 1.7 }}>
             One row = one variant (thickness / size / grade…). Rows with the <b style={{ color: '#E0A86A' }}>same product_name</b> become
             one product with many variants. If the product already exists, new variants are added to it.
-            Required columns: <span style={{ color: '#C8884A' }}>product_name, category, price</span>.
+            Required columns: <span style={{ color: '#C8884A' }}>product_name, category, price</span>. Optional: <span style={{ color: '#C8884A' }}>key_points</span> (short bullets under the product name — separate them with <b>|</b>).
           </div>
           {cats.length > 0 && (
             <div style={{ marginTop: 10, fontSize: 11, color: '#9A8070' }}>
@@ -261,6 +261,11 @@ export default function CatalogImport({ onSuccess }: { onSuccess?: () => void })
           {result.prices_rounded && (
             <div style={{ marginBottom: 14, fontSize: 12, color: '#E8B820' }}>
               ℹ️ Your database stores prices as whole rupees, so paise were rounded (e.g. ₹228.74 → ₹229).
+            </div>
+          )}
+          {result.key_points_skipped && (
+            <div style={{ marginBottom: 14, fontSize: 12, color: '#E8B820' }}>
+              ℹ️ Key points were not saved — run supabase/migrations/20261201_product_key_points.sql in Supabase, then edit the products to add them.
             </div>
           )}
           {result.errors.length > 0 && (

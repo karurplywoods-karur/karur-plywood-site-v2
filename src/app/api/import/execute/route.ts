@@ -75,6 +75,7 @@ export async function POST(req: NextRequest) {
     let productsUpdated = 0;
     let variantsCreated = 0;
     let pricesRounded = false;
+    let keyPointsSkipped = false;
 
     // ── 0. create missing categories / brands (only when ticked) ──
     const normKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -158,13 +159,24 @@ export async function POST(req: NextRequest) {
           sort_order: 0,
         };
         if (g.brand_id != null) row.brand_id = g.brand_id;
+        if (g.key_points.length > 0) row.key_points = g.key_points;
         return row;
       });
 
-      let res = await supabaseAdmin.from('products').insert(rows).select('id,slug');
-      if (res.error && isIntErr(res.error.message)) {
-        pricesRounded = true;
-        res = await supabaseAdmin.from('products').insert(roundMoney(rows)).select('id,slug');
+      // Insert; adapt to older databases: whole-rupee price columns and/or no key_points column yet.
+      let current: Record<string, any>[] = rows;
+      let res = await supabaseAdmin.from('products').insert(current).select('id,slug');
+      let rounded = false, stripped = false;
+      for (let attempt = 0; attempt < 3 && res.error; attempt++) {
+        if (isIntErr(res.error.message) && !rounded) {
+          rounded = true; pricesRounded = true;
+          current = roundMoney(current);
+        } else if (/key_points/i.test(res.error.message) && !stripped) {
+          // migration 20261201_product_key_points.sql not run yet — import without key points
+          stripped = true; keyPointsSkipped = true;
+          current = current.map(({ key_points, ...rest }) => rest);
+        } else break;
+        res = await supabaseAdmin.from('products').insert(current).select('id,slug');
       }
       const { data, error } = res;
       if (error) {
@@ -251,6 +263,7 @@ export async function POST(req: NextRequest) {
       skipped: skippedRows,
       errors,
       prices_rounded: pricesRounded,
+      key_points_skipped: keyPointsSkipped,
       created_categories: createdCategoryIds.length,
       created_brands: createdBrandIds.length,
       rollback: { product_ids: createdProductIds, variant_ids: createdVariantIds, category_ids: createdCategoryIds, brand_ids: createdBrandIds },

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import ImageUploader from '@/components/ImageUploader';
 import CatalogImport from '@/components/CatalogImport';
 import VariantManager from '@/components/VariantManager';
+import { normalizeKeyPoints } from '@/lib/pricing';
 
 function ImageUploaderInline({ value, onChange }: { value: string; onChange: (url: string) => void }) {
   return <ImageUploader value={value} onChange={onChange} folder="products" label="Product Image" hint="Upload a photo or paste an image URL" />;
@@ -32,7 +33,7 @@ interface Enquiry  { id: number; name: string; phone: string; location: string; 
 interface Review   { id: number; name: string; role: string; rating: number; message: string; approved: boolean; created_at: string; }
 
 const EMPTY_PRODUCT = {
-  name: '', category_id: '', description: '',
+  name: '', category_id: '', description: '', key_points_text: '',
   image_url: '', type: 'project', image_urls: [],
   price: '', mrp: '',             // ← NEW
   unit: '', in_stock: true,
@@ -97,7 +98,8 @@ export default function AdminDashboard() {
   const openEdit = (p: Product) => {
     setForm({
       name: p.name, category_id: p.category_id || '',
-      description: p.description, image_url: p.image_url, image_urls: (p as any).image_urls || [],
+      description: p.description, key_points_text: ((p as any).key_points || []).join('\n'),
+      image_url: p.image_url, image_urls: (p as any).image_urls || [],
       type: 'project', // Quick Order type removed — all products are 'project' now
       price: p.price || '',
       mrp: p.mrp || '',          // ← NEW
@@ -119,8 +121,10 @@ export default function AdminDashboard() {
     if (parsedPrice !== null && !Number.isFinite(parsedPrice)) { showMsg('Enter a valid sale price.', false); setSaving(false); return; }
     if (parsedMrp !== null && !Number.isFinite(parsedMrp)) { showMsg('Enter a valid MRP.', false); setSaving(false); return; }
 
+    const { key_points_text, ...formRest } = form as any;
     const payload = {
-      ...form,
+      ...formRest,
+      key_points: normalizeKeyPoints(key_points_text),
       price: parsedPrice,
       mrp:   parsedMrp,
       category_id: form.category_id || null,
@@ -518,6 +522,13 @@ export default function AdminDashboard() {
             <div style={fg}>
               <label style={lbl}>Description</label>
               <textarea style={{ ...inp, resize: 'none' }} rows={3} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="Short product description..." />
+            </div>
+
+            {/* Key points — shown as bullets under the product name */}
+            <div style={fg}>
+              <label style={lbl}>Key points (one per line, up to 6)</label>
+              <textarea style={{ ...inp, resize: 'vertical' }} rows={4} value={(form as any).key_points_text} onChange={e => setForm({ ...form, key_points_text: e.target.value } as any)} placeholder={'Anti-bubble formula\nWaterproof bond\nFor laminate on plywood'} />
+              <div style={{ fontSize: 11, color: '#9A8070', marginTop: 4 }}>Shown right under the product name. Leave empty to use the first lines of the description instead.</div>
             </div>
 
             {/* Image */}

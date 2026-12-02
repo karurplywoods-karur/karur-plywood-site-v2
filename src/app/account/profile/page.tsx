@@ -65,7 +65,7 @@ export default function ProfilePage() {
           <span style={{ color: '#F8F9FB', fontWeight: 700 }}>Edit Profile</span>
         </div>
 
-        <h1 style={{ fontFamily: "'Syne',sans-serif", fontSize: '2rem', letterSpacing: '.05em', color: '#F8F9FB', marginBottom: 24 }}>
+        <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '2rem', letterSpacing: '.05em', color: '#F8F9FB', marginBottom: 24 }}>
           EDIT PROFILE
         </h1>
 
@@ -127,13 +127,13 @@ export default function ProfilePage() {
         </div>
 
       </div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .profile-pad { padding: 32px 48px; }
         .profile-inp { width: 100%; background: rgba(7,15,31,0.6); border: 1px solid rgba(249,115,22,0.15); border-radius: 6px; padding: 10px 13px; font-size: 14px; color: #F8F9FB; font-family: 'Inter',sans-serif; outline: none; transition: border-color .2s; }
         .profile-inp:focus { border-color: #F97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
         .profile-inp::placeholder { color: #7A8EA8; }
         @media(max-width:640px){ .profile-pad { padding: 20px !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

@@ -134,7 +134,7 @@ export default function AdminProductImagesPage() {
             style={{ background:'none', border:'1px solid rgba(249,115,22,0.2)', borderRadius:4, color:'#7A8EA8', padding:'5px 11px', cursor:'pointer', fontFamily:"'Inter',sans-serif", fontSize:11, letterSpacing:'.08em', textTransform:'uppercase' }}>
             ← Dashboard
           </button>
-          <div style={{ fontFamily:"'Syne',sans-serif", fontSize:20, letterSpacing:'.06em' }}>
+          <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:20, letterSpacing:'.06em' }}>
             🖼️ Product Images
           </div>
         </div>
@@ -155,11 +155,11 @@ export default function AdminProductImagesPage() {
 
         <div style={{ display:'flex', gap:16, marginBottom:20 }}>
           <div style={{ background:'rgba(25,55,109,0.35)', border:'1px solid rgba(249,115,22,0.12)', borderRadius:8, padding:'14px 20px' }}>
-            <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.6rem', color:'#F97316' }}>{missingCount}</div>
+            <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', color:'#F97316' }}>{missingCount}</div>
             <div style={{ fontSize:10, fontWeight:700, letterSpacing:'.15em', textTransform:'uppercase', color:'#7A8EA8', marginTop:4 }}>Missing Images</div>
           </div>
           <div style={{ background:'rgba(25,55,109,0.35)', border:'1px solid rgba(249,115,22,0.12)', borderRadius:8, padding:'14px 20px' }}>
-            <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.6rem', color:'#4ADE80' }}>{products.length - missingCount}</div>
+            <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', color:'#4ADE80' }}>{products.length - missingCount}</div>
             <div style={{ fontSize:10, fontWeight:700, letterSpacing:'.15em', textTransform:'uppercase', color:'#7A8EA8', marginTop:4 }}>Have Images</div>
           </div>
         </div>

@@ -68,6 +68,7 @@ export default function CheckoutPage() {
   const { items, total, count, clear } = useCart();
 
   const [step,       setStep]       = useState(0);
+  const [sumOpen,    setSumOpen]    = useState(false); // phones: order summary starts collapsed
   const [session,    setSession]    = useState<any>(null);
   const [addresses,  setAddresses]  = useState<Address[]>([]);
   const [selAddrId,  setSelAddrId]  = useState('');
@@ -509,7 +510,7 @@ export default function CheckoutPage() {
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .os-hero { display: flex; gap: 24px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 14px; padding: 28px; flex-wrap: wrap; }
         .os-hero-icon { width: 56px; height: 56px; border-radius: 50%; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
         .os-btn-primary { display: inline-flex; align-items: center; padding: 11px 22px; background: #F07316; color: #FFFFFF; border-radius: 6px; font-family: 'Inter',sans-serif; font-weight: 700; font-size: 12.5px; text-decoration: none; }
@@ -524,7 +525,7 @@ export default function CheckoutPage() {
         .os-related-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; }
         @media(max-width:900px){ .os-grid { grid-template-columns: 1fr !important; } .os-next-grid { grid-template-columns: 1fr 1fr !important; row-gap: 20px; } .os-related-grid { grid-template-columns: repeat(3,1fr) !important; } }
         @media(max-width:640px){ .os-pad { padding-left: 16px !important; padding-right: 16px !important; } .os-related-grid { grid-template-columns: repeat(2,1fr) !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 
@@ -853,7 +854,11 @@ export default function CheckoutPage() {
           </div>
 
           {/* ── RIGHT: ORDER SUMMARY ── */}
-          <div className="co-summary">
+          <div className={`co-summary${sumOpen ? ' co-summary--open' : ''}`}>
+            <button type="button" className="co-summary-toggle" onClick={() => setSumOpen(o => !o)} aria-expanded={sumOpen}>
+              <span>Order summary · {items.reduce((n, i) => n + i.quantity, 0)} item(s)</span>
+              <span className="co-summary-toggle-total">₹{grandTotal.toLocaleString('en-IN')} <i aria-hidden="true">{sumOpen ? '▴' : '▾'}</i></span>
+            </button>
             <div className="co-summary-title">Order Summary</div>
             <div className="co-summary-items">
               {items.map(i => (
@@ -950,14 +955,14 @@ export default function CheckoutPage() {
 }
 
 function CheckoutStyles() {
-  return <style>{`
+  return <style dangerouslySetInnerHTML={{ __html: `
     .checkout-page { min-height:100vh; background:#F7F4F0; padding: 80px 0 60px; }
     .checkout-inner { max-width:1100px; margin:0 auto; padding:32px 48px; }
     .checkout-success { max-width:500px; margin:80px auto; text-align:center; background:#FFFFFF; border:1px solid #E5E1DC; border-radius:14px; padding:48px 36px; box-shadow:0 4px 20px rgba(11,36,71,0.06); }
     .checkout-empty { max-width:400px; margin:100px auto; text-align:center; }
     .success-icon { font-size:56px; margin-bottom:16px; }
-    .success-title { font-family:'Syne',sans-serif; font-size:2rem; letter-spacing:.05em; color:#0B2447; margin-bottom:8px; }
-    .success-order-num { font-family:'Space Grotesk',sans-serif; font-size:1.6rem; color:#F07316; margin-bottom:14px; }
+    .success-title { font-family:'Plus Jakarta Sans',sans-serif; font-size:2rem; letter-spacing:.05em; color:#0B2447; margin-bottom:8px; }
+    .success-order-num { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.6rem; color:#F07316; margin-bottom:14px; }
     .success-msg { font-size:14px; color:#6B7280; line-height:1.7; margin-bottom:28px; }
     .success-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:20px; }
     .success-btn-primary { padding:12px 24px; background:#F07316; color:#FFFFFF; border-radius:6px; font-family:'Inter',sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; }
@@ -1072,7 +1077,21 @@ function CheckoutStyles() {
     .co-help-link:hover { text-decoration:underline; }
     .co-help-avatar { width:44px; height:44px; border-radius:50%; background:#F07316; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; font-weight:800; font-size:16px; flex-shrink:0; border:2px solid rgba(240,115,22,0.4); }
 
+    .co-summary-toggle { display:none; }
     @media(max-width:900px){
+      /* phones: collapsed summary (item count + total) so the form is the first thing you see */
+      .co-summary-toggle { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; background:none; border:none; padding:0; cursor:pointer; font-family:var(--f-display); font-weight:700; font-size:.92rem; color:#0B2447; text-align:left; }
+      .co-summary-toggle-total { color:#F07316; white-space:nowrap; }
+      .co-summary-toggle-total i { font-style:normal; color:#6B7280; margin-left:4px; }
+      .co-summary:not(.co-summary--open) { padding:14px 16px; }
+      .co-summary:not(.co-summary--open) > :not(.co-summary-toggle) { display:none; }
+      .co-summary--open > .co-summary-title { display:none; }
+      .co-summary--open > .co-summary-toggle { margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #E5E1DC; }
+      /* step bar that fits a phone: numbers for every step, label only for the current one */
+      .co-steps { justify-content:flex-start; margin-bottom:18px; }
+      .co-step-label { display:none; }
+      .co-step--active .co-step-label { display:block; letter-spacing:.06em; }
+      .co-step-line { width:16px; margin:0 6px; }
       .checkout-inner { padding:24px 20px !important; }
       .co-layout { grid-template-columns:1fr !important; }
       .co-summary { position:static !important; order:-1; }
@@ -1081,5 +1100,5 @@ function CheckoutStyles() {
       .location-card { align-items:stretch; flex-direction:column; }
     }
     select option { background:#FFFFFF; color:#0B2447; }
-  `}</style>;
+  ` }} />;
 }

@@ -134,7 +134,7 @@ export default async function InspirationDetailPage({ params }: { params: { slug
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .isd-top { margin-bottom: 20px; max-width: 640px; }
         .isd-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 20px; }
         .isd-label { font-size: 10px; color: #9CA3AF; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
@@ -153,7 +153,7 @@ export default async function InspirationDetailPage({ params }: { params: { slug
         .insp-card-like:hover { border-color: rgba(240,115,22,0.35); }
         @media(max-width:900px){ .isd-layout { grid-template-columns: 1fr !important; } .isd-materials-grid { grid-template-columns: repeat(3,1fr); } .isd-related-grid { grid-template-columns: repeat(2,1fr); } }
         @media(max-width:640px){ .isd-pad { padding-left:16px !important; padding-right:16px !important; } .isd-meta-grid { grid-template-columns: 1fr 1fr; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

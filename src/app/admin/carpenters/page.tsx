@@ -179,7 +179,7 @@ export default function AdminCarpentersPage() {
             style={{ background: 'none', border: '1px solid rgba(249,115,22,0.2)', borderRadius: 4, color: '#7A8EA8', padding: '6px 12px', cursor: 'pointer', fontFamily: "'Inter',sans-serif", fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase' }}>
             ← Dashboard
           </button>
-          <div style={{ fontFamily: "'Syne',sans-serif", fontSize: 20, letterSpacing: '.06em', color: '#F8F9FB' }}>
+          <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 20, letterSpacing: '.06em', color: '#F8F9FB' }}>
             🔨 Carpenter Directory
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function AdminCarpentersPage() {
             { label: 'Pending Verification',val: carpenters.filter(c => !c.verified).length, color: '#FDE047' },
           ].map(s => (
             <div key={s.label} style={{ background: 'rgba(25,55,109,0.35)', border: '1px solid rgba(249,115,22,0.15)', borderRadius: 8, padding: '18px 20px' }}>
-              <div style={{ fontFamily: "'Syne',sans-serif", fontSize: '2.5rem', letterSpacing: '.04em', color: s.color, lineHeight: 1 }}>{s.val}</div>
+              <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '2.5rem', letterSpacing: '.04em', color: s.color, lineHeight: 1 }}>{s.val}</div>
               <div style={{ fontSize: 11, fontFamily: "'Inter',sans-serif", fontWeight: 700, letterSpacing: '.15em', textTransform: 'uppercase', color: '#7A8EA8', marginTop: 6 }}>{s.label}</div>
             </div>
           ))}
@@ -403,10 +403,10 @@ export default function AdminCarpentersPage() {
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         input:focus, select:focus, textarea:focus { border-color: #F97316 !important; }
         select option { background: #0d1f3a; }
-      `}</style>
+      ` }} />
     </div>
   );
 }

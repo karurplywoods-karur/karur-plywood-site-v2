@@ -50,7 +50,7 @@ export default async function ArchitectPage() {
                 <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'rgba(249,115,22,0.1)', border:'1px solid rgba(249,115,22,0.3)', borderRadius:2, padding:'4px 16px', fontSize:10, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'0.2em', textTransform:'uppercase', color:'#F97316', marginBottom:20 }}>
                   Partner Architect · Karur Plywood &amp; Company
                 </div>
-                <h1 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(2.8rem,5vw,4.5rem)', letterSpacing:'0.04em', color:'#F8F9FB', lineHeight:0.95, marginBottom:10 }}>
+                <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(2.8rem,5vw,4.5rem)', letterSpacing:'0.04em', color:'#F8F9FB', lineHeight:0.95, marginBottom:10 }}>
                   {arch.name.toUpperCase()}
                 </h1>
                 <div style={{ fontFamily:"'Inter',sans-serif", fontWeight:600, fontSize:'1rem', color:'#F97316', letterSpacing:'0.08em', marginBottom:20 }}>
@@ -83,11 +83,11 @@ export default async function ArchitectPage() {
                 </div>
                 <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12, width:200 }}>
                   <div style={{ background:'rgba(25,55,109,0.5)', border:'1px solid rgba(249,115,22,0.15)', borderRadius:6, padding:'14px 12px', textAlign:'center' }}>
-                    <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', color:'#F97316', lineHeight:1 }}>{arch.experience}+</div>
+                    <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', color:'#F97316', lineHeight:1 }}>{arch.experience}+</div>
                     <div style={{ fontSize:10, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'0.12em', textTransform:'uppercase', color:'#7A8EA8', marginTop:4 }}>Years</div>
                   </div>
                   <div style={{ background:'rgba(25,55,109,0.5)', border:'1px solid rgba(249,115,22,0.15)', borderRadius:6, padding:'14px 12px', textAlign:'center' }}>
-                    <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', color:'#F97316', lineHeight:1 }}>{arch.projects_done}+</div>
+                    <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', color:'#F97316', lineHeight:1 }}>{arch.projects_done}+</div>
                     <div style={{ fontSize:10, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'0.12em', textTransform:'uppercase', color:'#7A8EA8', marginTop:4 }}>Projects</div>
                   </div>
                 </div>
@@ -95,7 +95,7 @@ export default async function ArchitectPage() {
             </div>
           ) : (
             <div style={{ textAlign:'center' }}>
-              <h1 style={{ fontFamily:"'Syne',sans-serif", fontSize:'3rem', letterSpacing:'0.04em', color:'#F8F9FB' }}>ARCHITECT PORTFOLIO</h1>
+              <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'3rem', letterSpacing:'0.04em', color:'#F8F9FB' }}>ARCHITECT PORTFOLIO</h1>
               <p style={{ color:'#7A8EA8', marginTop:12 }}>Portfolio coming soon. Contact us for consultations.</p>
             </div>
           )}
@@ -145,7 +145,7 @@ export default async function ArchitectPage() {
                           <span style={{ fontSize:11, color:'#7A8EA8' }}>⭐ Featured</span>
                           {p.year && <span style={{ fontSize:11, color:'#7A8EA8' }}>📅 {p.year}</span>}
                         </div>
-                        <h3 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(1.6rem,2.5vw,2.2rem)', letterSpacing:'0.04em', color:'#F8F9FB', lineHeight:1.05, marginBottom:10 }}>{p.title}</h3>
+                        <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(1.6rem,2.5vw,2.2rem)', letterSpacing:'0.04em', color:'#F8F9FB', lineHeight:1.05, marginBottom:10 }}>{p.title}</h3>
                         <div style={{ fontSize:13, color:'#7A8EA8', marginBottom:12 }}>📍 {p.location}{p.area_sqft ? ` · ${p.area_sqft.toLocaleString()} sq.ft` : ''}{p.budget_range ? ` · ${p.budget_range}` : ''}</div>
                         <p style={{ fontSize:14, color:'#7A8EA8', lineHeight:1.75, marginBottom:16, fontWeight:300 }}>{p.description}</p>
                         {p.tags?.length > 0 && (
@@ -197,7 +197,7 @@ export default async function ArchitectPage() {
           {/* Consultation CTA */}
           <div style={{ marginTop:56, background:'linear-gradient(135deg,#0d1f3a,#19376D)', border:'1px solid rgba(249,115,22,0.2)', borderRadius:10, padding:'40px 48px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:32, flexWrap:'wrap' }}>
             <div>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:6 }}>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:6 }}>
                 WANT A SIMILAR PROJECT?
               </div>
               <p style={{ fontSize:14, color:'#7A8EA8' }}>
@@ -211,7 +211,7 @@ export default async function ArchitectPage() {
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .arch-pad { padding: 0 5rem; }
         .arch-hero-grid { grid-template-columns: 1fr auto; }
         .arch-project-featured {
@@ -248,7 +248,7 @@ export default async function ArchitectPage() {
           .arch-pad { padding: 0 1.5rem !important; }
           .arch-grid { grid-template-columns: 1fr !important; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

@@ -52,7 +52,7 @@ export default function LegalPageLayout({
         <div className="legal-body">{children}</div>
       </main>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .legal-body h2 {
           font-family: 'Cormorant Garamond', serif;
           font-size: 1.45rem; font-weight: 700;
@@ -101,7 +101,7 @@ export default function LegalPageLayout({
           .legal-body h2 { font-size: 1.25rem; }
           .legal-body p, .legal-body li { font-size: 14px; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

@@ -55,7 +55,7 @@ export default function AdminLogin() {
           <a href="/" style={{ fontSize:13,color:'#9A8070',textDecoration:'none' }}>← Back to Website</a>
         </div>
       </div>
-      <style>{`input:focus{border-color:#C8884A!important}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `input:focus{border-color:#C8884A!important}` }} />
     </div>
   );
 }

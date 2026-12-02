@@ -184,13 +184,13 @@ export default async function CategoryPage({ params }: { params: { slug: string 
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .cat-hero { position: relative; background: linear-gradient(160deg,#0a1d3a,#070F1F); overflow: hidden; }
         .cat-hero-overlay { position: absolute; inset: 0; background-image: linear-gradient(rgba(240,115,22,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(240,115,22,0.04) 1px, transparent 1px); background-size: 50px 50px; }
         .cat-hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-top: 44px; padding-bottom: 44px; position: relative; z-index: 2; }
         .cat-hero-eyebrow { display: flex; align-items: center; gap: 10px; font-family: 'Inter',sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; color: #F07316; margin-bottom: 14px; }
         .cat-hero-eyebrow-line { width: 22px; height: 2px; background: #F07316; }
-        .cat-hero-title { font-family: 'Syne',sans-serif; font-size: clamp(1.8rem,3.6vw,2.8rem); letter-spacing: 0.02em; color: #FFFFFF; line-height: 1.05; margin-bottom: 14px; }
+        .cat-hero-title { font-family: 'Plus Jakarta Sans',sans-serif; font-size: clamp(1.8rem,3.6vw,2.8rem); letter-spacing: 0.02em; color: #FFFFFF; line-height: 1.05; margin-bottom: 14px; }
         .cat-hero-sub { font-size: 13.5px; color: #C7D2E0; line-height: 1.75; max-width: 460px; margin-bottom: 22px; }
         .cat-hero-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; max-width: 420px; }
         .cat-hero-highlight { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #E5E1DC; font-family: 'Inter',sans-serif; font-weight: 600; }
@@ -198,7 +198,9 @@ export default async function CategoryPage({ params }: { params: { slug: string 
         .cat-hero-img { position: relative; aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; }
         @media(max-width:900px){ .cat-hero-inner { grid-template-columns: 1fr; } .cat-hero-img { display: none; } }
 
-        .cat-section-title { font-family: 'Syne',sans-serif; font-size: clamp(1.3rem,2.2vw,1.7rem); letter-spacing: 0.03em; color: #0B2447; border-bottom: 2px solid #F07316; display: inline-block; padding-bottom: 2px; }
+        @media(max-width:640px){ .cat-hero-inner { padding-top:18px; padding-bottom:20px; gap:10px; } .cat-hero-eyebrow { margin-bottom:8px; } .cat-hero-title { font-size:1.55rem; margin-bottom:8px; } .cat-hero-sub { font-size:13px; line-height:1.55; margin-bottom:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .cat-hero-highlights { display:none; } }
+
+        .cat-section-title { font-family: 'Plus Jakarta Sans',sans-serif; font-size: clamp(1.3rem,2.2vw,1.7rem); letter-spacing: 0.03em; color: #0B2447; border-bottom: 2px solid #F07316; display: inline-block; padding-bottom: 2px; }
         .cat-view-all { font-family: 'Inter',sans-serif; font-size: 0.72rem; font-weight: 700; color: #F07316; text-decoration: none; white-space: nowrap; }
         .cat-view-all:hover { text-decoration: underline; }
 
@@ -227,7 +229,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
 
         @media(max-width:1100px){ .cat-sub-grid { grid-template-columns: repeat(3,1fr); } .cat-why-grid { grid-template-columns: repeat(3,1fr); row-gap: 30px; } }
         @media(max-width:640px){ .cat-pad { padding-left:16px !important; padding-right:16px !important; } .cat-sub-grid { grid-template-columns: repeat(2,1fr); } .cat-why-grid { grid-template-columns: 1fr 1fr; } .cat-hero-highlights { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

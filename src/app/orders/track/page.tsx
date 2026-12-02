@@ -234,7 +234,7 @@ function TrackingContent() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .trk-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
         .trk-card { background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; padding: 22px; box-shadow: 0 1px 4px rgba(11,36,71,0.05); }
         .trk-label { font-size: 10px; color: #9CA3AF; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
@@ -243,7 +243,7 @@ function TrackingContent() {
         .trk-help-avatar { width: 44px; height: 44px; border-radius: 50%; background: #F07316; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Inter',sans-serif; font-weight: 800; font-size: 16px; flex-shrink: 0; border: 2px solid rgba(240,115,22,0.4); }
         @media(max-width:900px){ .trk-grid { grid-template-columns: 1fr !important; } }
         @media(max-width:640px){ .trk-pad { padding-left:16px !important; padding-right:16px !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

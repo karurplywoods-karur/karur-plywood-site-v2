@@ -228,7 +228,7 @@ export default function ArchitectPortfolioPage() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center',
       justifyContent: 'center', background: '#070F1F', flexDirection: 'column', gap: 16 }}>
       <div style={{ fontSize: 48 }}>🏛️</div>
-      <div style={{ fontFamily: "'Syne',sans-serif", fontSize: '2rem', color: '#F8F9FB' }}>NOT FOUND</div>
+      <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '2rem', color: '#F8F9FB' }}>NOT FOUND</div>
       <Link href="/architects" className="btn-s">← Back to Architects</Link>
     </div>
   );
@@ -289,7 +289,7 @@ export default function ArchitectPortfolioPage() {
                 )}
               </div>
 
-              <h1 style={{ fontFamily: "'Syne',sans-serif",
+              <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif",
                 fontSize: 'clamp(2rem,4vw,3.2rem)', letterSpacing: '.04em',
                 color: '#F8F9FB', lineHeight: 1, marginBottom: 6 }}>
                 {arch.name}
@@ -334,7 +334,7 @@ export default function ArchitectPortfolioPage() {
             {/* Stats */}
             <div style={{ background: 'rgba(25,55,109,0.4)', border: '1px solid rgba(249,115,22,0.15)',
               borderRadius: 8, padding: '20px 28px', textAlign: 'center', flexShrink: 0 }}>
-              <div style={{ fontFamily: "'Syne',sans-serif", fontSize: '2.8rem',
+              <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '2.8rem',
                 letterSpacing: '.04em', color: '#F97316', lineHeight: 1 }}>
                 {projects.length}
               </div>
@@ -353,7 +353,7 @@ export default function ArchitectPortfolioPage() {
           {projects.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '60px 0' }}>
               <div style={{ fontSize: 48, marginBottom: 12 }}>🏗️</div>
-              <div style={{ fontFamily: "'Syne',sans-serif", fontSize: '1.8rem',
+              <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.8rem',
                 letterSpacing: '.05em', color: '#F8F9FB', marginBottom: 8 }}>
                 PROJECTS COMING SOON
               </div>
@@ -364,7 +364,7 @@ export default function ArchitectPortfolioPage() {
           ) : (
             <>
               <div className="eyebrow">Portfolio</div>
-              <h2 style={{ fontFamily: "'Syne',sans-serif",
+              <h2 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif",
                 fontSize: 'clamp(1.8rem,3vw,2.8rem)', letterSpacing: '.04em',
                 color: '#F8F9FB', marginBottom: 32 }}>
                 COMPLETED PROJECTS
@@ -383,7 +383,7 @@ export default function ArchitectPortfolioPage() {
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             gap: 28, flexWrap: 'wrap' }}>
             <div>
-              <div style={{ fontFamily: "'Syne',sans-serif", fontSize: '1.8rem',
+              <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.8rem',
                 letterSpacing: '.05em', color: '#F8F9FB', marginBottom: 6 }}>
                 INTERESTED IN THIS WORK?
               </div>
@@ -410,7 +410,7 @@ export default function ArchitectPortfolioPage() {
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .port-pad { padding: 0 5rem; }
 
         /* Project grid */
@@ -514,7 +514,7 @@ export default function ArchitectPortfolioPage() {
           .port-pad  { padding: 0 1.5rem !important; }
           .lb-main   { height: 300px; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

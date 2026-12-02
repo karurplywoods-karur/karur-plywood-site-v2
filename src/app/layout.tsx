@@ -5,6 +5,7 @@ import { CartProvider } from '@/lib/CartContext';
 import { WishlistProvider } from '@/lib/WishlistContext';
 import Navbar from '@/components/Navbar';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
+import BottomNav from '@/components/BottomNav';
 import Footer from '@/components/Footer';
 import LocalBusinessSchema from '@/components/LocalBusinessSchema';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
@@ -57,6 +58,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        {/* Preload the two main fonts (Latin) so text never flashes in a fallback font */}
+        <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <GoogleAnalytics />
         <LocalBusinessSchema area={defaultArea} category={defaultCategory} reviews={[]} />
       </head>
@@ -67,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <WhatsAppWidget />
+          <BottomNav />
         </CartProvider>
         </WishlistProvider>
       </body>

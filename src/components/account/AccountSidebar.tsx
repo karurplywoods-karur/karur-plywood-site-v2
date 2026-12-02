@@ -49,7 +49,7 @@ export default function AccountSidebar({ customer, active }: { customer: Custome
         </button>
       </nav>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .acc-sidebar { width: 240px; flex-shrink: 0; }
         .acc-sidebar-user { display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; padding: 16px; margin-bottom: 8px; }
         .acc-avatar { width: 42px; height: 42px; border-radius: 50%; background: #0B2447; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Inter',sans-serif; font-weight: 800; font-size: 15px; flex-shrink: 0; }
@@ -64,7 +64,7 @@ export default function AccountSidebar({ customer, active }: { customer: Custome
         .acc-nav-icon { width: 18px; text-align: center; flex-shrink: 0; }
         .acc-nav-logout { color: #dc2626; }
         .acc-nav-logout:hover { background: #fef2f2; color: #dc2626; }
-      `}</style>
+      ` }} />
     </aside>
   );
 }

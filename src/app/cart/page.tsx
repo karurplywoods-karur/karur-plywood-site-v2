@@ -24,6 +24,12 @@ function variantLabel(variant?: ProductVariant | null) {
 
 export default function CartPage() {
   const { items, inc, dec, setQty, clear, total } = useCart();
+  // phones: keep the footer clear of the sticky checkout bar
+  useEffect(() => {
+    if (items.length === 0) return;
+    document.body.classList.add('has-buybar');
+    return () => document.body.classList.remove('has-buybar');
+  }, [items.length]);
   const { add: addToWishlist } = useWishlist();
   const [related, setRelated] = useState<Product[]>([]);
 
@@ -81,6 +87,12 @@ export default function CartPage() {
           </div>
         </div>
 
+        {/* Phones: always-visible total + checkout button */}
+        <div className="cart-stickybar">
+          <div className="cart-stickybar-total"><small>Total</small><b>₹{total.toLocaleString('en-IN')}</b></div>
+          <Link href="/checkout" className="cart-stickybar-cta">Checkout →</Link>
+        </div>
+
         <div className="cart-grid">
           {/* Items table */}
           <div>
@@ -117,7 +129,7 @@ export default function CartPage() {
                       {mrp && mrp > price && <div className="cart-row-mrp">MRP ₹{mrp.toLocaleString('en-IN')}</div>}
                       {item.product.unit && <div className="cart-row-unit">/ {item.product.unit}</div>}
                     </div>
-                    <div>
+                    <div className="cart-row-qtywrap">
                       <div className="cart-row-qty">
                         <button onClick={() => dec(item.product, item.variant)}>−</button>
                         <span>{item.quantity}</span>
@@ -212,7 +224,7 @@ export default function CartPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .cart-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
         .cart-table-card { background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; overflow: hidden; }
         .cart-table-head { display: grid; grid-template-columns: 2.3fr 1fr 1fr 0.8fr; padding: 12px 20px; background: #FAF8F5; border-bottom: 1px solid #E5E1DC; font-family: 'Inter',sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280; }
@@ -246,7 +258,7 @@ export default function CartPage() {
         .cart-summary-title { font-family: 'Inter',sans-serif; font-size: 1rem; font-weight: 700; color: #0B2447; margin-bottom: 16px; }
         .cart-summary-row { display: flex; justify-content: space-between; font-size: 13px; color: #4B5563; margin-bottom: 10px; }
         .cart-summary-total-row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #E5E1DC; padding-top: 14px; margin-top: 6px; font-family: 'Inter',sans-serif; font-weight: 700; color: #0B2447; }
-        .cart-summary-total-val { font-family: 'Space Grotesk',sans-serif; font-size: 1.6rem; color: #F07316; }
+        .cart-summary-total-val { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 1.6rem; color: #F07316; }
         .cart-checkout-cta { display: flex; align-items: center; justify-content: center; padding: 13px 0; background: #F07316; color: #FFFFFF; border-radius: 6px; font-family: 'Inter',sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; margin-top: 6px; }
         .cart-checkout-cta:hover { background: #D9640F; }
         .cart-coupon-input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #E5E1DC; border-radius: 6px; font-size: 12.5px; background: #FAF8F5; }
@@ -260,13 +272,24 @@ export default function CartPage() {
         .cart-feature-item { display: flex; align-items: center; gap: 10px; }
 
         @media(max-width:1000px){ .cart-grid { grid-template-columns: 1fr !important; } .cart-related-grid { grid-template-columns: repeat(3,1fr) !important; } .cart-feature-strip > .cart-pad { grid-template-columns: repeat(2,1fr) !important; } }
+        .cart-stickybar { display: none; }
         @media(max-width:768px){
           .cart-table-head { display: none; }
-          .cart-row { grid-template-columns: 1fr !important; gap: 10px; }
-          .cart-row-price, .cart-row-total { text-align: left !important; }
+          /* compact row: product on top · price + quantity on the left · line total on the right */
+          .cart-row { grid-template-columns: 1fr auto !important; gap: 8px 12px !important; padding: 14px !important; }
+          .cart-row-product { grid-column: 1 / -1; }
+          .cart-row-price { grid-column: 1; grid-row: 2; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; text-align: left !important; }
+          .cart-row-qtywrap { grid-column: 1; grid-row: 3; display: flex; align-items: center; gap: 8px; }
+          .cart-row-qty-unit { margin-top: 0 !important; }
+          .cart-row-total { grid-column: 2; grid-row: 2 / span 2; align-self: center; text-align: right !important; font-size: 1.05rem !important; }
+          .cart-stickybar { display: flex; align-items: center; justify-content: space-between; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; background: #fff; border-top: 1px solid #E5E1DC; box-shadow: 0 -6px 20px rgba(11,36,71,.12); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+          .cart-stickybar-total { display: flex; flex-direction: column; line-height: 1.15; }
+          .cart-stickybar-total small { font-size: 11px; color: #6B7280; font-weight: 600; }
+          .cart-stickybar-total b { font-family: var(--f-num); font-size: 1.2rem; color: #0B2447; }
+          .cart-stickybar-cta { flex: 1; max-width: 220px; text-align: center; background: #F97316; color: #fff; text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 14px; padding: 13px 16px; border-radius: 8px; }
         }
         @media(max-width:640px){ .cart-pad { padding-left:16px !important; padding-right:16px !important; } .cart-related-grid { grid-template-columns: repeat(2,1fr) !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

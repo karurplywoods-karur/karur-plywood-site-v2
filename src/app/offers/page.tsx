@@ -72,7 +72,7 @@ export default async function OffersPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .off-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
         .off-card { position: relative; background: #FFFFFF; border: 1.5px dashed rgba(240,115,22,0.4); border-radius: 12px; padding: 22px 20px; }
         .off-card-badge { display: inline-block; background: #F07316; color: #FFFFFF; font-family: 'Inter',sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .04em; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
@@ -81,7 +81,7 @@ export default async function OffersPage() {
         .off-info-strip { display: flex; gap: 24px; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; padding: 18px 22px; margin-top: 32px; }
         @media(max-width:900px){ .off-grid { grid-template-columns: repeat(2,1fr); } }
         @media(max-width:640px){ .off-pad { padding-left:16px !important; padding-right:16px !important; } .off-grid { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

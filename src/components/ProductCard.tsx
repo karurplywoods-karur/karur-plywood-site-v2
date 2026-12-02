@@ -67,7 +67,7 @@ export default function ProductCard({ product, cartItem: cartItemProp, onAdd, on
         )}
         {/* Discount */}
         {discountText && (
-          <div style={{ position:'absolute', top:8, left:8, background:'#16a34a', color:'#fff', borderRadius:3, padding:'2px 7px', fontSize:10, fontWeight:700, fontFamily:'var(--f-ui)', letterSpacing:'.05em', zIndex:2 }}>
+          <div style={{ position:'absolute', bottom:8, left:8, background:'#16a34a', color:'#fff', borderRadius:3, padding:'2px 7px', fontSize:10, fontWeight:700, fontFamily:'var(--f-ui)', letterSpacing:'.05em', zIndex:2 }}>
             {discountText}
           </div>
         )}
@@ -104,12 +104,12 @@ export default function ProductCard({ product, cartItem: cartItemProp, onAdd, on
 
         {/* Actions */}
         {qty === 0 ? (
-          <div style={{ display:'grid', gridTemplateColumns:'1fr auto auto', gap:6, marginTop:'auto' }}>
+          <div className="pc-actions" style={{ display:'grid', gridTemplateColumns:'1fr auto auto', gap:6, marginTop:'auto' }}>
             <button onClick={handleAdd} className={`pc-add-btn${addedFlash ? ' pc-add-btn--flash' : ''}`} type="button">
               {addedFlash ? '✓ Added' : 'Add to Cart'}
             </button>
             <WishlistButton product={product} size="sm" />
-            <Link href={`/products/${product.id}`} style={{ display:'flex', alignItems:'center', justifyContent:'center', border:'1.5px solid var(--border-mid)', borderRadius:'var(--r)', color:'var(--text-meta)', fontSize:11, fontFamily:'var(--f-ui)', fontWeight:700, padding:'0 10px', textDecoration:'none', transition:'all .2s', whiteSpace:'nowrap' }}
+            <Link href={`/products/${product.id}`} className="pc-info-link" style={{ display:'flex', alignItems:'center', justifyContent:'center', border:'1.5px solid var(--border-mid)', borderRadius:'var(--r)', color:'var(--text-meta)', fontSize:11, fontFamily:'var(--f-ui)', fontWeight:700, padding:'0 10px', textDecoration:'none', transition:'all .2s', whiteSpace:'nowrap' }}
               onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor='var(--orange)'; (e.currentTarget as HTMLElement).style.color='var(--orange)'; }}
               onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor='var(--border-mid)'; (e.currentTarget as HTMLElement).style.color='var(--text-meta)'; }}>
               Info
@@ -124,10 +124,11 @@ export default function ProductCard({ product, cartItem: cartItemProp, onAdd, on
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .pc-card:hover .pc-hover-overlay { opacity:1 !important; }
         .pc-add-btn--flash { background:#16a34a !important; }
-      `}</style>
+        @media (max-width: 560px) { .pc-actions { grid-template-columns:1fr auto !important; } .pc-info-link { display:none !important; } .pc-add-btn { white-space:nowrap; font-size:.68rem !important; letter-spacing:.06em !important; } }
+      ` }} />
     </div>
   );
 }

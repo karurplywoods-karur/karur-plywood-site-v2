@@ -56,13 +56,13 @@ t('heading shows the current choice; fixed details appear once as plain text', (
   assert.match(text(), /Thickness: 6mm/);
   assert.match(text(), /Size: 8×4 ft/); assert.match(text(), /Grade: BWP/); assert.match(text(), /Pack size: 1 sheet/);
 });
-t('default variant price shown (Rs.2,015.02) and "6mm" is the active button', () => {
-  assert.match(text(), /Rs\.2,015\.02/);
+t('default variant price shown (₹2,015.02) and "6mm" is the active button', () => {
+  assert.match(text(), /₹2,015\.02/);
   assert.equal(btn('6mm').getAttribute('aria-checked'), 'true'); assert.equal(btn('9mm').getAttribute('aria-checked'), 'false');
 });
 t('clicking 9mm updates the price, discount and heading', () => {
   click(btn('9mm'));
-  assert.match(text(), /Rs\.2,810\.5/); assert.match(text(), /SAVE 6%/); assert.match(text(), /Thickness: 9mm/);
+  assert.match(text(), /₹2,810\.5/); assert.match(text(), /SAVE 6%/); assert.match(text(), /Thickness: 9mm/);
   assert.equal(btn('9mm').getAttribute('aria-checked'), 'true');
 });
 t('Add to Cart adds the variant the customer picked (9mm)', () => {
@@ -72,15 +72,44 @@ t('Add to Cart adds the variant the customer picked (9mm)', () => {
 });
 unmount();
 
+// ── sticky buy bar (phones): appears when the inline buttons scroll out of view ──
+let ioCallback: any = null;
+(dom.window as any).IntersectionObserver = class { constructor(cb: any) { ioCallback = cb; } observe() {} disconnect() {} };
+g.IntersectionObserver = (dom.window as any).IntersectionObserver;
+mount(kboard);
+const bar = () => container.querySelector('.buybar') as HTMLElement;
+t('buy bar is hidden while the real Add to Cart buttons are on screen', () => {
+  act(() => ioCallback([{ isIntersecting: true }]));
+  assert.ok(!bar().className.includes('buybar--on'));
+  assert.ok(!document.body.classList.contains('has-buybar'));
+});
+t('buy bar appears (price + variant + buttons) when they scroll off-screen', () => {
+  act(() => ioCallback([{ isIntersecting: false }]));
+  assert.ok(bar().className.includes('buybar--on'));
+  assert.ok(document.body.classList.contains('has-buybar'));
+  assert.match(bar().textContent || '', /₹2,015\.02/); assert.match(bar().textContent || '', /6mm/);
+  assert.match(bar().textContent || '', /Add to Cart/); assert.match(bar().textContent || '', /Buy Now/);
+});
+t('buy bar follows the selected variant and adds exactly that variant', () => {
+  click(btn('9mm'));
+  assert.match(bar().textContent || '', /₹2,810\.5/); assert.match(bar().textContent || '', /9mm/);
+  cartCalls.length = 0;
+  click(bar().querySelector('.buybar-add')!);
+  assert.equal(cartCalls.length, 1); assert.equal(cartCalls[0].variant.id, 'k9');
+});
+t('leaving the page removes the body class', () => {
+  unmount(); assert.ok(!document.body.classList.contains('has-buybar'));
+});
+
 mount(grid);
 t('grid product: separate Thickness and Size rows', () => {
   assert.deepEqual(buttons().map(b => b.textContent), ['12mm', '18mm', '8×4 ft', '7×3 ft']);
 });
 t('picking a size keeps the thickness; picking a missing combination switches to the nearest variant', () => {
-  click(btn('7×3 ft'));                       // 12mm stays → variant c (Rs.80)
-  assert.match(text(), /Thickness: 12mm/); assert.match(text(), /Size: 7×3 ft/); assert.match(text(), /Rs\.80/);
+  click(btn('7×3 ft'));                       // 12mm stays → variant c (₹80)
+  assert.match(text(), /Thickness: 12mm/); assert.match(text(), /Size: 7×3 ft/); assert.match(text(), /₹80/);
   click(btn('18mm'));                         // no 18mm × 7×3 ft → nearest = 18mm × 8×4 ft
-  assert.match(text(), /Thickness: 18mm/); assert.match(text(), /Size: 8×4 ft/); assert.match(text(), /Rs\.150/);
+  assert.match(text(), /Thickness: 18mm/); assert.match(text(), /Size: 8×4 ft/); assert.match(text(), /₹150/);
 });
 unmount();
 console.error = origErr;

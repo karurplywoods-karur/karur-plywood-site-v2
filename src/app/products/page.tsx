@@ -203,7 +203,7 @@ export default async function ProductsPage({
                       {p.description && <div style={{ fontSize: 12.5, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 480 }}>{p.description}</div>}
                     </div>
                     <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: '1.4rem', color: '#F07316' }}>₹{p.price?.toLocaleString('en-IN')}</div>
+                      <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.4rem', color: '#F07316' }}>₹{p.price?.toLocaleString('en-IN')}</div>
                       {p.unit && <div style={{ fontSize: 11, color: '#6B7280' }}>/ {p.unit}</div>}
                     </div>
                   </Link>
@@ -254,7 +254,7 @@ export default async function ProductsPage({
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 0; border-bottom: 1px solid #E5E1DC; }
         .cat-tab { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 18px; font-family: 'Inter',sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; color: #6B7280; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .15s; }
         .cat-tab-icon { font-size: 18px; }
@@ -308,7 +308,7 @@ export default async function ProductsPage({
         .feature-item-t { font-family: 'Inter',sans-serif; font-size: 0.76rem; font-weight: 700; color: #FFFFFF; }
         .feature-item-d { font-size: 0.66rem; color: #93A3BC; margin-top: 2px; }
         @media(max-width:900px){ .feature-strip-inner { grid-template-columns: repeat(2, 1fr); } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

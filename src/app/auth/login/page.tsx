@@ -100,7 +100,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .log-layout { display: grid; grid-template-columns: 1fr 400px 240px; gap: 24px; align-items: stretch; }
         .log-hero { position: relative; border-radius: 14px; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
         .log-hero-overlay { position: relative; z-index: 2; padding: 28px; background: linear-gradient(0deg, rgba(11,36,71,0.75) 0%, rgba(11,36,71,0.1) 70%); width: 100%; }
@@ -116,7 +116,7 @@ export default function LoginPage() {
         .log-social-btn:hover:not(:disabled) { border-color: #0B2447; }
         @media(max-width:1100px){ .log-layout { grid-template-columns: 1fr; } .log-hero { display: none; } }
         @media(max-width:640px){ .log-pad { padding-left:16px !important; padding-right:16px !important; } .log-card { padding: 22px; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

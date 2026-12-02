@@ -122,12 +122,12 @@ export default function RecentlyViewed({ excludeId }: { excludeId?: string | num
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .rv-card:hover { border-color: rgba(249,115,22,0.35) !important; transform: translateY(-3px); }
         .rv-card:hover .rv-img { transform: scale(1.05); }
         @media(max-width: 768px) { .rv-grid { grid-template-columns: repeat(2,1fr) !important; } .rv-pad { padding: 0 20px !important; } }
         @media(max-width: 480px) { .rv-grid { grid-template-columns: repeat(2,1fr) !important; } }
-      `}</style>
+      ` }} />
     </section>
   );
 }

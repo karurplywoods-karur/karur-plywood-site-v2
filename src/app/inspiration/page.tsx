@@ -96,7 +96,7 @@ export default async function InspirationPage({ searchParams }: { searchParams: 
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .insp-hero { position: relative; padding: 44px 0 40px; overflow: hidden; }
         .insp-hero-overlay { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(11,36,71,0.88) 0%, rgba(11,36,71,0.55) 60%, rgba(11,36,71,0.2) 100%); z-index: 1; }
         .insp-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid #E5E1DC; margin-bottom: 24px; }
@@ -111,7 +111,7 @@ export default async function InspirationPage({ searchParams }: { searchParams: 
         @media(max-width:1100px){ .insp-grid { grid-template-columns: repeat(3,1fr); } }
         @media(max-width:768px){ .insp-grid { grid-template-columns: repeat(2,1fr); } }
         @media(max-width:640px){ .insp-pad { padding-left:16px !important; padding-right:16px !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

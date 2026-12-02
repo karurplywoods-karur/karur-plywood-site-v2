@@ -130,7 +130,7 @@ export default function AdminArchitectsPage() {
             style={{ background:'none', border:'1px solid rgba(249,115,22,0.2)', borderRadius:4, color:'#7A8EA8', padding:'5px 11px', cursor:'pointer', fontFamily:"'Inter',sans-serif", fontSize:11, letterSpacing:'.08em', textTransform:'uppercase' }}>
             ← {view==='list'?'Dashboard':'Back'}
           </button>
-          <div style={{ fontFamily:"'Syne',sans-serif", fontSize:20, letterSpacing:'.06em', color:'#F8F9FB' }}>
+          <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:20, letterSpacing:'.06em', color:'#F8F9FB' }}>
             🏛️ Architect Partners {view==='projects'&&selectedArch&&`— ${selectedArch.name}`}
           </div>
         </div>
@@ -148,7 +148,7 @@ export default function AdminArchitectsPage() {
           : architects.length===0 ? (
             <div style={{ textAlign:'center',padding:'80px 0' }}>
               <div style={{ fontSize:48,marginBottom:12 }}>🏛️</div>
-              <div style={{ fontFamily:"'Syne',sans-serif",fontSize:'2rem',letterSpacing:'.05em',color:'#F8F9FB',marginBottom:8 }}>NO ARCHITECTS YET</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:'2rem',letterSpacing:'.05em',color:'#F8F9FB',marginBottom:8 }}>NO ARCHITECTS YET</div>
               <p style={{ color:'#7A8EA8',marginBottom:20 }}>Add your first architect partner to showcase their portfolio.</p>
               <button onClick={openNew} className="btn-p" style={{ border:'none',cursor:'pointer' }}>+ Add First Architect</button>
             </div>
@@ -181,7 +181,7 @@ export default function AdminArchitectsPage() {
         {/* ── EDIT ARCHITECT ── */}
         {view==='edit'&&(
           <div style={{ maxWidth:680 }}>
-            <div style={{ fontFamily:"'Syne',sans-serif",fontSize:'1.8rem',letterSpacing:'.05em',color:'#F8F9FB',marginBottom:24 }}>
+            <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:'1.8rem',letterSpacing:'.05em',color:'#F8F9FB',marginBottom:24 }}>
               {editing?'EDIT ARCHITECT':'NEW ARCHITECT PARTNER'}
             </div>
             <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:14,marginBottom:14 }}>
@@ -212,7 +212,7 @@ export default function AdminArchitectsPage() {
               <button onClick={save} disabled={saving} className="btn-p" style={{ border:'none',cursor:'pointer',opacity:saving?.6:1 }}>{saving?'⏳ Saving...':editing?'✓ Save Changes':'✓ Create Architect'}</button>
               <button onClick={()=>setView('list')} className="btn-s" style={{ cursor:'pointer' }}>Cancel</button>
             </div>
-            <style>{`input:focus,select:focus,textarea:focus{border-color:#F97316!important} select option{background:#0d1f3a}`}</style>
+            <style dangerouslySetInnerHTML={{ __html: `input:focus,select:focus,textarea:focus{border-color:#F97316!important} select option{background:#0d1f3a}` }} />
           </div>
         )}
 
@@ -221,7 +221,7 @@ export default function AdminArchitectsPage() {
           <div>
             {/* Project form */}
             <div style={{ ...S.card, marginBottom:28 }}>
-              <div style={{ fontFamily:"'Syne',sans-serif",fontSize:'1.4rem',letterSpacing:'.05em',color:'#F8F9FB',marginBottom:20 }}>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:'1.4rem',letterSpacing:'.05em',color:'#F8F9FB',marginBottom:20 }}>
                 {editingProj?'EDIT PROJECT':'ADD NEW PROJECT'}
               </div>
               <div style={{ display:'grid',gridTemplateColumns:'1fr 1fr',gap:14,marginBottom:14 }}>
@@ -273,7 +273,7 @@ export default function AdminArchitectsPage() {
                 ))}
               </div>
             )}
-            <style>{`input:focus,select:focus,textarea:focus{border-color:#F97316!important} select option{background:#0d1f3a}`}</style>
+            <style dangerouslySetInnerHTML={{ __html: `input:focus,select:focus,textarea:focus{border-color:#F97316!important} select option{background:#0d1f3a}` }} />
           </div>
         )}
       </div>

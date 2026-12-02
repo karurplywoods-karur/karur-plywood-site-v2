@@ -68,13 +68,13 @@ export default async function BrandDetailPage({ params }: { params: { slug: stri
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .bd-header { display: flex; gap: 28px; align-items: center; background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 14px; padding: 28px; flex-wrap: wrap; }
         .bd-logo-wrap { position: relative; width: 220px; height: 140px; background: #FAF8F5; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .bd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
         @media(max-width:900px){ .bd-grid { grid-template-columns: repeat(2,1fr); } }
         @media(max-width:640px){ .bd-pad { padding-left:16px !important; padding-right:16px !important; } .bd-header { flex-direction: column; text-align: center; } .bd-logo-wrap { width: 100%; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

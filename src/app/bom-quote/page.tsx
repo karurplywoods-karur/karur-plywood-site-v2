@@ -23,7 +23,7 @@ export default function BOMPage() {
       <section style={{ background:'linear-gradient(160deg,#0a1d3a,#070F1F)', borderBottom:'1px solid rgba(240,115,22,0.15)', padding:'80px 0 60px' }}>
         <div style={{ maxWidth:1100, margin:'0 auto', padding:'0 5rem' }} className="bom-pad">
           <div className="eyebrow">Bill of Materials</div>
-          <h1 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(2.8rem,5vw,4.5rem)', letterSpacing:'0.04em', color:'#FFFFFF', lineHeight:0.95, marginBottom:'1rem' }}>
+          <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(2.8rem,5vw,4.5rem)', letterSpacing:'0.04em', color:'#FFFFFF', lineHeight:0.95, marginBottom:'1rem' }}>
             UPLOAD YOUR LIST.<br/>
             <span style={{ color:'#F07316' }}>GET A QUOTE IN MINUTES.</span>
           </h1>
@@ -41,7 +41,7 @@ export default function BOMPage() {
           <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:20, marginBottom:64 }} className="bom-steps">
             {HOW_IT_WORKS.map(s => (
               <div key={s.step} style={{ position:'relative' }}>
-                <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'3rem', letterSpacing:'0.05em', color:'rgba(240,115,22,0.35)', lineHeight:1, marginBottom:8 }}>{s.step}</div>
+                <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'3rem', letterSpacing:'0.05em', color:'rgba(240,115,22,0.35)', lineHeight:1, marginBottom:8 }}>{s.step}</div>
                 <div style={{ fontSize:30, marginBottom:18, minHeight:40, display:'flex', alignItems:'center'}}>{s.icon}</div>
                 <div style={{ fontFamily:"'Inter',sans-serif", fontWeight:700, fontSize:'1rem', color:'#FFFFFF', marginBottom:10, lineHeight:1.35, minHeight:52 }}>{s.title}</div>
                 <div style={{ fontSize:'0.82rem', color:'#6B7280', lineHeight:1.75 }}>{s.desc}</div>
@@ -76,11 +76,11 @@ export default function BOMPage() {
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .bom-pad { padding: 0 5rem; }
         @media(max-width:1024px){ .bom-steps{grid-template-columns:repeat(2,1fr)!important} .bom-who-grid{grid-template-columns:1fr!important} }
         @media(max-width:640px){ .bom-pad{padding:0 1.5rem!important} .bom-steps{grid-template-columns:1fr!important} }
-      `}</style>
+      ` }} />
     </>
   );
 }

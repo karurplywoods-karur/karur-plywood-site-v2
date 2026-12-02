@@ -213,14 +213,14 @@ export default async function HomePage() {
 
       {/* 10 — Footer is rendered globally by layout.tsx and is unchanged. */}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .hp { background:#fff; color:#1f2937; padding-top:58px; }
         .hp-wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
         .hp-sec { padding:56px 0; }
         .hp-sec-tight { padding:32px 0; }
         .hp-sec-alt { background:#FAF8F5; border-top:1px solid #E5E1DC; border-bottom:1px solid #E5E1DC; }
         .hp-sec-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:24px; gap:12px; }
-        .hp-sec-head h2 { font-family:'Syne','Inter',sans-serif; font-size:clamp(1.4rem,2.4vw,1.9rem); color:#0B2447; margin:0; }
+        .hp-sec-head h2 { font-family:'Plus Jakarta Sans','Inter',sans-serif; font-size:clamp(1.4rem,2.4vw,1.9rem); color:#0B2447; margin:0; }
         .hp-center { justify-content:center; text-align:center; }
         .hp-link { font:700 .78rem 'Inter',sans-serif; color:#F07316; text-decoration:none; white-space:nowrap; }
         .hp-link:hover { text-decoration:underline; }
@@ -233,7 +233,7 @@ export default async function HomePage() {
 
         .hp-hero { background:#FAF8F5; border-bottom:1px solid #E5E1DC; }
         .hp-hero-in { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; padding-top:48px; padding-bottom:48px; }
-        .hp-hero-copy h1 { font-family:'Syne','Inter',sans-serif; font-size:clamp(2rem,4.4vw,3.4rem); line-height:1.08; color:#0B2447; margin:0 0 16px; }
+        .hp-hero-copy h1 { font-family:'Plus Jakarta Sans','Inter',sans-serif; font-size:clamp(2rem,4.4vw,3.4rem); line-height:1.08; color:#0B2447; margin:0 0 16px; }
         .hp-hero-copy p { font-size:1.02rem; line-height:1.7; color:#4B5563; max-width:480px; margin:0 0 24px; }
         .hp-hero-cta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
         .hp-hero-note { font-size:.8rem; color:#4B5563; }
@@ -256,7 +256,7 @@ export default async function HomePage() {
         .hp-pcard-name { font:700 .9rem/1.35 'Inter',sans-serif; color:#0B2447; text-decoration:none; }
         .hp-pcard-spec { font-size:.75rem; color:#6B7280; }
         .hp-pcard-price { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:4px; }
-        .hp-pcard-sell { font:700 1.2rem 'Space Grotesk','Inter',sans-serif; color:#0B2447; }
+        .hp-pcard-sell { font:700 1.2rem 'Plus Jakarta Sans','Inter',sans-serif; color:#0B2447; }
         .hp-pcard-unit { font-size:.72rem; color:#6B7280; }
         .hp-pcard-mrp { font-size:.78rem; color:#9CA3AF; text-decoration:line-through; }
         .hp-pcard-enq { font-size:.8rem; color:#6B7280; font-style:italic; margin-top:4px; }
@@ -274,7 +274,7 @@ export default async function HomePage() {
         .hp-brand:hover { border-color:#F07316; }
 
         .hp-offer { display:flex; align-items:center; justify-content:space-between; gap:24px; background:#0B2447; color:#fff; border-radius:14px; padding:32px 36px; }
-        .hp-offer h2 { font-family:'Syne','Inter',sans-serif; font-size:clamp(1.3rem,2.6vw,2rem); margin:4px 0 8px; color:#fff; }
+        .hp-offer h2 { font-family:'Plus Jakarta Sans','Inter',sans-serif; font-size:clamp(1.3rem,2.6vw,2rem); margin:4px 0 8px; color:#fff; }
         .hp-offer p { margin:0; color:#C7D2E0; font-size:.9rem; }
         .hp-offer-min { margin-top:4px !important; font-size:.78rem !important; }
         .hp-offer-eyebrow { font:700 .68rem 'Inter',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#FF9A45; }
@@ -294,7 +294,7 @@ export default async function HomePage() {
 
         .hp-quote { background:#FFF4ED; border-top:1px solid #F5D9C3; border-bottom:1px solid #F5D9C3; padding:48px 0; }
         .hp-quote-in { display:flex; align-items:center; justify-content:space-between; gap:24px; }
-        .hp-quote h2 { font-family:'Syne','Inter',sans-serif; font-size:clamp(1.4rem,2.6vw,2rem); color:#0B2447; margin:0 0 8px; }
+        .hp-quote h2 { font-family:'Plus Jakarta Sans','Inter',sans-serif; font-size:clamp(1.4rem,2.6vw,2rem); color:#0B2447; margin:0 0 8px; }
         .hp-quote p { margin:0; color:#4B5563; font-size:.95rem; }
 
         @media (max-width:1100px) {
@@ -314,7 +314,7 @@ export default async function HomePage() {
           .hp-hero-cta .hp-btn, .hp-offer .hp-btn, .hp-quote .hp-btn { width:100%; }
           .hp-offer { padding:24px 20px; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

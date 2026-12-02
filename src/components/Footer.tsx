@@ -142,7 +142,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* ── Base ── */
         .kp-footer {
           border-top: 1px solid rgba(249,115,22,0.15);
@@ -296,7 +296,7 @@ export default function Footer() {
           .kp-footer-areas-inner { padding: 0 1.25rem; }
           .kp-gst-strip { padding: 0.6rem 1.25rem; }
         }
-      `}</style>
+      ` }} />
     </footer>
   );
 }

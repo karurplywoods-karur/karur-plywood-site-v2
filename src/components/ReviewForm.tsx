@@ -101,7 +101,7 @@ export default function ReviewForm() {
         {loading ? '⏳ Submitting...' : '⭐ Submit Review'}
       </button>
 
-      <style>{`input:focus,textarea:focus{ border-color:#C8884A !important; }`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `input:focus,textarea:focus{ border-color:#C8884A !important; }` }} />
     </div>
   );
 }

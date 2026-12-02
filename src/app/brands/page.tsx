@@ -47,14 +47,14 @@ export default async function BrandsPage() {
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .brand-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
         .brand-tile { display: block; background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; overflow: hidden; text-decoration: none; transition: all .2s; }
         .brand-tile:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(11,36,71,0.1); border-color: rgba(240,115,22,0.35); }
         .brand-tile-logo { position: relative; aspect-ratio: 16/10; background: #FFFFFF; border-bottom: 1px solid #F1EEE9; display: flex; align-items: center; justify-content: center; }
         @media(max-width:1000px){ .brand-grid { grid-template-columns: repeat(3,1fr); } }
         @media(max-width:640px){ .brands-pad { padding-left:16px !important; padding-right:16px !important; } .brand-grid { grid-template-columns: repeat(2,1fr); } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

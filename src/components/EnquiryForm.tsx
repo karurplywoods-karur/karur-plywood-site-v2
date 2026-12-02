@@ -127,7 +127,7 @@ export default function EnquiryForm({ compact }: Props) {
         This also opens WhatsApp with your message pre-filled for a faster reply.
       </p>
 
-      <style>{`input:focus,select:focus,textarea:focus{ border-color:#F07316 !important; background:#FFFFFF !important; } `}</style>
+      <style dangerouslySetInnerHTML={{ __html: `input:focus,select:focus,textarea:focus{ border-color:#F07316 !important; background:#FFFFFF !important; } ` }} />
     </div>
   );
 }

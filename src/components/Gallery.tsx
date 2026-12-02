@@ -108,7 +108,7 @@ export default function Gallery({ items }: Props) {
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .gal-card {
           border-radius: 10px; overflow: hidden;
           border: 1px solid rgba(249,115,22,0.15);
@@ -160,7 +160,7 @@ export default function Gallery({ items }: Props) {
           transition: background 0.15s;
         }
         .gal-close-btn:hover { background: rgba(249,115,22,0.1); }
-      `}</style>
+      ` }} />
     </>
   );
 }

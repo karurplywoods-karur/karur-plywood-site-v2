@@ -170,7 +170,7 @@ export default function ProductVariantSelector({ variants, basePrice, baseMrp, u
           {displayPrice ? (
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
               <span style={{
-                fontFamily: "'Syne',sans-serif",
+                fontFamily: "'Plus Jakarta Sans',sans-serif",
                 fontSize: '2.2rem',
                 color: '#F97316',
                 letterSpacing: '.03em', lineHeight: 1,
@@ -185,7 +185,7 @@ export default function ProductVariantSelector({ variants, basePrice, baseMrp, u
             </div>
           ) : (
             <div style={{
-              fontFamily: "'Syne',sans-serif",
+              fontFamily: "'Plus Jakarta Sans',sans-serif",
               fontSize: '1.4rem', color: '#F97316', letterSpacing: '.04em',
             }}>
               CONTACT FOR PRICE

@@ -277,7 +277,7 @@ export default function OrderDetailPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .od-card { background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(11,36,71,0.05); }
         .od-label { font-size: 10px; color: #9CA3AF; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
         .od-val { font-size: 13px; color: #0B2447; font-weight: 700; font-family: 'Inter',sans-serif; }
@@ -286,7 +286,7 @@ export default function OrderDetailPage() {
         .od-grid { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
         @media(max-width:900px){ .od-grid { grid-template-columns: 1fr !important; } }
         @media(max-width:640px){ .od-pad { padding-left: 16px !important; padding-right: 16px !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

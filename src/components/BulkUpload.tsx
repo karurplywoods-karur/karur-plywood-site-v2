@@ -64,7 +64,7 @@ export default function BulkUpload({ onSuccess }: Props) {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <div style={{ fontFamily: "'Syne',sans-serif", fontSize: 22, letterSpacing: '0.06em', color: 'var(--white)', marginBottom: 4 }}>
+          <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 22, letterSpacing: '0.06em', color: 'var(--white)', marginBottom: 4 }}>
             Bulk Product Upload
           </div>
           <div style={{ fontSize: 12, color: 'var(--grey)' }}>Upload a CSV file to add multiple products at once.</div>

@@ -165,7 +165,7 @@ export default function RegisterPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .reg-layout { display: grid; grid-template-columns: 280px 1fr 260px; gap: 28px; align-items: start; }
         .reg-card { background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 14px; padding: 32px; box-shadow: 0 1px 4px rgba(11,36,71,0.05); }
         .reg-why-card { background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 14px; padding: 24px; }
@@ -178,7 +178,7 @@ export default function RegisterPage() {
         .reg-submit-btn:disabled { opacity: .6; cursor: not-allowed; }
         @media(max-width:1100px){ .reg-layout { grid-template-columns: 1fr; } .reg-layout > div:first-child { display: none; } }
         @media(max-width:640px){ .reg-pad { padding-left:16px !important; padding-right:16px !important; } .reg-grid { grid-template-columns: 1fr; } .reg-card { padding: 22px; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

@@ -106,14 +106,14 @@ export default function SolutionsPage() {
             ['25+', 'Years of Excellence'],
           ].map(([n, l]) => (
             <div key={l} style={{ textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Syne',sans-serif", fontSize: '1.6rem', color: '#0B2447' }}>{n}</div>
+              <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.6rem', color: '#0B2447' }}>{n}</div>
               <div style={{ fontSize: 11.5, color: '#6B7280' }}>{l}</div>
             </div>
           ))}
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .sol-hero { position: relative; padding: 44px 0 40px; overflow: hidden; }
         .sol-hero-overlay { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(11,36,71,0.88) 0%, rgba(11,36,71,0.6) 55%, rgba(11,36,71,0.25) 100%); z-index: 1; }
         .sol-highlights { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -134,7 +134,7 @@ export default function SolutionsPage() {
         @media(max-width:1100px){ .sol-grid { grid-template-columns: repeat(2,1fr); } }
         @media(max-width:900px){ .sol-layout { grid-template-columns: 1fr !important; } }
         @media(max-width:640px){ .sol-pad { padding-left:16px !important; padding-right:16px !important; } .sol-grid { grid-template-columns: 1fr !important; } .sol-stats { grid-template-columns: 1fr 1fr; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

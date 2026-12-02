@@ -102,14 +102,14 @@ function ApplyForm({ onClose }: { onClose: () => void }) {
         {done ? (
           <div style={{ textAlign:'center', padding:'28px 0' }}>
             <div style={{ fontSize:48, marginBottom:12 }}>✅</div>
-            <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'2rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>APPLICATION RECEIVED!</div>
+            <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'2rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>APPLICATION RECEIVED!</div>
             <p style={{ color:'#6B7280', fontSize:14, lineHeight:1.7, marginBottom:20 }}>We&apos;ll verify your details and add you to the directory within 24 hours.</p>
             <button onClick={onClose} style={{ padding:'10px 24px', background:'#F07316', color:'#0B2447', border:'none', borderRadius:4, fontFamily:"'Inter',sans-serif", fontWeight:700, fontSize:13, cursor:'pointer' }}>Close</button>
           </div>
         ) : (
           <>
             <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:24 }}>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.6rem', letterSpacing:'0.05em', color:'#0B2447' }}>JOIN AS A CARPENTER</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', letterSpacing:'0.05em', color:'#0B2447' }}>JOIN AS A CARPENTER</div>
               <button onClick={onClose} style={{ background:'none', border:'1px solid rgba(249,115,22,0.2)', borderRadius:4, color:'#6B7280', padding:'4px 10px', cursor:'pointer', fontFamily:"'Inter',sans-serif", fontSize:12 }}>✕ Close</button>
             </div>
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14, marginBottom:14 }}>
@@ -136,7 +136,7 @@ function ApplyForm({ onClose }: { onClose: () => void }) {
             <p style={{ fontSize:12, color:'#6B7280', textAlign:'center', marginTop:10 }}>We&apos;ll verify and call you within 24 hours before listing.</p>
           </>
         )}
-        <style>{`input:focus,select:focus,textarea:focus{border-color:#F07316!important} select option{background:#FFFFFF}`}</style>
+        <style dangerouslySetInnerHTML={{ __html: `input:focus,select:focus,textarea:focus{border-color:#F07316!important} select option{background:#FFFFFF}` }} />
       </div>
     </div>
   );
@@ -201,7 +201,7 @@ export default function CarpentersPage() {
       <section style={{ background:'linear-gradient(160deg,#0a1d3a,#070F1F)', borderBottom:'1px solid rgba(240,115,22,0.15)', padding:'80px 0 60px', paddingTop:'calc(58px + 80px)' }}>
         <div style={{ maxWidth:1100, margin:'0 auto', padding:'0 5rem' }} className="carp-pad">
           <div className="eyebrow">Pro Directory</div>
-          <h1 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(2.8rem,5vw,4.5rem)', letterSpacing:'0.04em', color:'#0B2447', lineHeight:0.95, marginBottom:'1rem' }}>
+          <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(2.8rem,5vw,4.5rem)', letterSpacing:'0.04em', color:'#0B2447', lineHeight:0.95, marginBottom:'1rem' }}>
             VERIFIED CARPENTERS<br/><span style={{ color:'#F07316' }}>IN KARUR &amp; NEARBY</span>
           </h1>
           <p style={{ fontSize:14, color:'#6B7280', lineHeight:1.8, maxWidth:540, marginBottom:'2rem', fontWeight:300 }}>
@@ -243,7 +243,7 @@ export default function CarpentersPage() {
               {[1,2,3].map(i => (
                 <div key={i} style={{ background:'#FFFFFF', border:'1px solid #E5E1DC', borderRadius:10, padding:'22px', height:120, animation:'shimmer 1.5s ease-in-out infinite', opacity: 0.6 }} />
               ))}
-              <style>{`@keyframes shimmer{0%,100%{opacity:0.4}50%{opacity:0.7}}`}</style>
+              <style dangerouslySetInnerHTML={{ __html: `@keyframes shimmer{0%,100%{opacity:0.4}50%{opacity:0.7}}` }} />
             </div>
           )}
 
@@ -251,7 +251,7 @@ export default function CarpentersPage() {
           {!loading && fetchError && (
             <div style={{ textAlign:'center', padding:'60px 0' }}>
               <div style={{ fontSize:48, marginBottom:12 }}>⚠️</div>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.6rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>UNABLE TO LOAD</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>UNABLE TO LOAD</div>
               <p style={{ color:'#6B7280', marginBottom:24 }}>There was a problem loading the directory. Please try again or ask us on WhatsApp.</p>
               <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
                 <button onClick={() => setAreaFilter(areaFilter)} className="btn-s" style={{ cursor:'pointer' }}>🔄 Try Again</button>
@@ -264,7 +264,7 @@ export default function CarpentersPage() {
           {!loading && !fetchError && filtered.length === 0 && (
             <div style={{ textAlign:'center', padding:'60px 0' }}>
               <div style={{ fontSize:48, marginBottom:12 }}>🔨</div>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>
                 {carpenters.length === 0 ? 'COMING SOON' : 'NO MATCH FOUND'}
               </div>
               <p style={{ color:'#6B7280', marginBottom:24 }}>
@@ -294,7 +294,7 @@ export default function CarpentersPage() {
           {/* Join CTA */}
           <div style={{ marginTop:56, background:'#0B2447', border:'1px solid rgba(240,115,22,0.2)', borderRadius:10, padding:'40px 48px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:32, flexWrap:'wrap' }}>
             <div>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:6 }}>ARE YOU A CARPENTER?</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:6 }}>ARE YOU A CARPENTER?</div>
               <p style={{ color:'#6B7280', fontSize:14 }}>Join our verified directory. Get discovered by homeowners — free listing.</p>
             </div>
             <button className="btn-p" onClick={() => setShowApply(true)} style={{ border:'none', cursor:'pointer', flexShrink:0 }}>🔨 Apply Now — It&apos;s Free</button>
@@ -304,13 +304,13 @@ export default function CarpentersPage() {
 
       {showApply && <ApplyForm onClose={() => setShowApply(false)} />}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .carp-pad { padding: 0 5rem; }
         .eyebrow { font-family:'Inter',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:#F07316; display:flex; align-items:center; gap:.6rem; margin-bottom:.75rem; }
         .eyebrow::before { content:''; width:20px; height:2px; background:#F07316; flex-shrink:0; }
         @media(max-width:768px){ .carp-pad { padding: 0 1.5rem !important; } }
         @media(max-width:640px){ .carp-card { flex-direction: column !important; } .carp-avatar { width: 48px !important; height: 48px !important; } }
-      `}</style>
+      ` }} />
     </>
   );
 }

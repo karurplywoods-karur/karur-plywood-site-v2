@@ -128,7 +128,7 @@ export default function AdminFulfillmentPage() {
             style={{ background:'none', border:'1px solid rgba(249,115,22,0.2)', borderRadius:4, color:'#7A8EA8', padding:'5px 11px', cursor:'pointer', fontFamily:"'Inter',sans-serif", fontSize:11, letterSpacing:'.08em', textTransform:'uppercase' }}>
             ← Dashboard
           </button>
-          <div style={{ fontFamily:"'Syne',sans-serif", fontSize:20, letterSpacing:'.06em' }}>
+          <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:20, letterSpacing:'.06em' }}>
             🚚 Distributor Fulfillment
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function AdminFulfillmentPage() {
             { key:'SPECIAL_ORDER', label:'Special Order', color:'#A855F7' },
           ].map(s => (
             <div key={s.key} style={{ background:'rgba(25,55,109,0.35)', border:'1px solid rgba(249,115,22,0.12)', borderRadius:8, padding:'16px 18px' }}>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', letterSpacing:'.04em', color:s.color, lineHeight:1 }}>{(counts as any)[s.key]}</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', letterSpacing:'.04em', color:s.color, lineHeight:1 }}>{(counts as any)[s.key]}</div>
               <div style={{ fontSize:10, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'.15em', textTransform:'uppercase', color:'#7A8EA8', marginTop:4 }}>{s.label}</div>
             </div>
           ))}

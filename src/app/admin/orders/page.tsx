@@ -168,7 +168,7 @@ export default function AdminOrdersPage() {
             style={{ background:'none', border:'1px solid rgba(249,115,22,0.2)', borderRadius:4, color:'#7A8EA8', padding:'5px 11px', cursor:'pointer', fontFamily:"'Inter',sans-serif", fontSize:11, letterSpacing:'.08em', textTransform:'uppercase' }}>
             ← Dashboard
           </button>
-          <div style={{ fontFamily:"'Syne',sans-serif", fontSize:20, letterSpacing:'.06em' }}>
+          <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:20, letterSpacing:'.06em' }}>
             🛒 Order Management
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function AdminOrdersPage() {
             { label:'Revenue (Delivered)', val:`₹${stats.revenue.toLocaleString('en-IN')}`, color:'#FDE047' },
           ].map(s => (
             <div key={s.label} style={{ background:'rgba(25,55,109,0.35)', border:'1px solid rgba(249,115,22,0.12)', borderRadius:8, padding:'16px 18px' }}>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', letterSpacing:'.04em', color:s.color, lineHeight:1 }}>{s.val}</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', letterSpacing:'.04em', color:s.color, lineHeight:1 }}>{s.val}</div>
               <div style={{ fontSize:10, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'.15em', textTransform:'uppercase', color:'#7A8EA8', marginTop:4 }}>{s.label}</div>
             </div>
           ))}
@@ -222,7 +222,7 @@ export default function AdminOrdersPage() {
         ) : orders.length === 0 ? (
           <div style={{ textAlign:'center', padding:'60px 0' }}>
             <div style={{ fontSize:48, marginBottom:12 }}>🛒</div>
-            <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.6rem', color:'#F8F9FB' }}>NO ORDERS</div>
+            <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', color:'#F8F9FB' }}>NO ORDERS</div>
             <p style={{ color:'#7A8EA8', marginTop:8 }}>Orders placed by customers will appear here.</p>
           </div>
         ) : (
@@ -268,7 +268,7 @@ export default function AdminOrdersPage() {
                     </div>
 
                     <div style={{ textAlign:'center' }}>
-                      <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.3rem', color:'#F97316', letterSpacing:'.03em' }}>
+                      <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.3rem', color:'#F97316', letterSpacing:'.03em' }}>
                         ₹{order.total.toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize:9, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'.1em', textTransform:'uppercase', color: order.payment_status === 'paid' ? '#4ADE80' : '#F97316' }}>
@@ -523,7 +523,7 @@ export default function AdminOrdersPage() {
         )}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .admin-stats { grid-template-columns:repeat(5,1fr); }
         .order-detail-grid { grid-template-columns:1fr 1fr 1fr; }
         .order-actions-grid { grid-template-columns:1fr 1fr; }
@@ -536,7 +536,7 @@ export default function AdminOrdersPage() {
           .order-actions-grid { grid-template-columns:1fr !important; }
           .fulfillment-grid { grid-template-columns:1fr 1fr !important; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

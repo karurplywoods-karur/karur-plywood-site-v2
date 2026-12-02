@@ -205,7 +205,7 @@ export default function OrdersPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .ord-layout { display: grid; grid-template-columns: 240px 1fr 260px; gap: 24px; align-items: start; }
         .ord-card { background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(11,36,71,0.05); }
         .ord-tabs { display: flex; gap: 4px; border-bottom: 1px solid #E5E1DC; margin-bottom: 16px; overflow-x: auto; }
@@ -223,7 +223,7 @@ export default function OrdersPage() {
         @media(max-width:1150px){ .ord-layout { grid-template-columns: 200px 1fr; } .ord-layout > aside { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .ord-row { grid-template-columns: 1fr 1fr; row-gap: 10px; } .ord-row-icon { display: none; } }
         @media(max-width:768px){ .ord-layout { grid-template-columns: 1fr; } .ord-layout > aside { grid-template-columns: 1fr; } .ord-layout > :first-child { display: none; } }
         @media(max-width:640px){ .ord-pad { padding-left: 16px !important; padding-right: 16px !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

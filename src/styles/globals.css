@@ -1,5 +1,12 @@
 /* ── BRAND FONTS ── */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+/* ── Fonts: self-hosted (public/fonts), no Google request, no render-blocking import ──
+   Headings / prices / buttons : Plus Jakarta Sans      Body / UI : Inter      Tamil text : Noto Sans Tamil
+   To change a font later, swap the files in public/fonts and the family names below + in :root (--f-*). */
+@font-face { font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap; src:url('/fonts/inter-latin-ext-wght-normal.woff2') format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap; src:url('/fonts/inter-latin-wght-normal.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:200 800; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:200 800; font-display:swap; src:url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Noto Sans Tamil'; font-style:normal; font-weight:100 900; font-display:swap; src:url('/fonts/noto-sans-tamil-tamil-wght-normal.woff2') format('woff2'); unicode-range:U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC; }
 
 @tailwind base;
 @tailwind components;
@@ -52,10 +59,10 @@
   --surface-dark2: rgba(25,55,109,0.40);
 
   /* Fonts — Typography & Spacing System */
-  --f-display:  'Syne', system-ui, sans-serif;         /* Headings */
-  --f-ui:       'Inter', system-ui, sans-serif;         /* Body & UI */
-  --f-body:     'Inter', system-ui, sans-serif;         /* Body & UI */
-  --f-num:      'Space Grotesk', system-ui, sans-serif; /* Numbers & Prices */
+  --f-display:  'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif; /* Headings, buttons */
+  --f-ui:       'Inter', 'Noto Sans Tamil', system-ui, sans-serif;     /* Body & UI */
+  --f-body:     'Inter', 'Noto Sans Tamil', system-ui, sans-serif;     /* Body text */
+  --f-num:      'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif; /* Prices & numbers */
 
   /* Spacing — 8px grid */
   --space-xs:  8px;
@@ -420,4 +427,25 @@ select option { background: var(--bg-white); color: var(--text-body); }
   .prod-pad { padding-left:16px !important; padding-right:16px !important; }
   .page-pad { padding-left:16px !important; padding-right:16px !important; }
   .pc-image-wrap { height:200px !important; }
+}
+
+
+/* ── Phone navigation bars (BottomNav + product-page buy bar) ─────────────────── */
+:root { --bnav-h: 58px; --buybar-h: 68px; }
+@media (max-width: 768px) {
+  body.has-bnav   { padding-bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom)); }
+  body.has-buybar { padding-bottom: calc(var(--buybar-h) + env(safe-area-inset-bottom)); }
+  .wa-toggle-btn  { right: 14px; bottom: 14px; width: 48px; height: 48px; }
+  body.has-bnav   .wa-toggle-btn { bottom: calc(var(--bnav-h) + 12px + env(safe-area-inset-bottom)); }
+  body.has-buybar .wa-toggle-btn { bottom: calc(var(--buybar-h) + 12px + env(safe-area-inset-bottom)); }
+  body.has-bnav   .wa-panel { bottom: calc(var(--bnav-h) + 70px + env(safe-area-inset-bottom)); right: 12px; }
+  body.has-buybar .wa-panel { bottom: calc(var(--buybar-h) + 70px + env(safe-area-inset-bottom)); right: 12px; }
+}
+
+/* ── Product cards on phones: price + text sized for ~165px-wide cards ───────── */
+@media (max-width: 560px) {
+  .pc-body { padding: 10px 10px 12px; }
+  .pc-name { font-size: .82rem; }
+  .pc-price { font-size: 1.2rem; letter-spacing: 0; }
+  .pc-price-row { flex-wrap: wrap; gap: 2px 6px; margin-bottom: .6rem; }
 }

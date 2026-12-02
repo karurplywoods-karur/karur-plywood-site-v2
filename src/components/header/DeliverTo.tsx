@@ -135,7 +135,7 @@ export default function DeliverTo({ variant }: { variant: 'desktop' | 'mobile' }
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .kp-dl { display:flex; align-items:center; gap:8px; background:none; border:none; cursor:pointer; color:#fff; font-family:'Inter',sans-serif; text-align:left; padding:0; }
         .kp-dl-text { display:flex; flex-direction:column; line-height:1.15; }
         .kp-dl-top { font-size:.68rem; opacity:.75; }
@@ -168,7 +168,7 @@ export default function DeliverTo({ variant }: { variant: 'desktop' | 'mobile' }
         .kp-dl-cur { margin-top:14px; font-size:.76rem; color:#4B5563; line-height:1.5; }
         .kp-dl-clear { margin-left:8px; background:none; border:none; color:#F07316; font-weight:700; cursor:pointer; font-size:.76rem; }
         @media(max-width:960px){ .kp-dl-overlay { padding-top:72px; } }
-      `}</style>
+      ` }} />
     </>
   );
 }

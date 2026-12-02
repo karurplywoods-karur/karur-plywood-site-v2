@@ -200,7 +200,7 @@ function ReviewForm({ carpenterId, carpenterName }: { carpenterId: string; carpe
   if (done) return (
     <div style={{ textAlign:'center', padding:'32px 0' }}>
       <div style={{ fontSize:44, marginBottom:12 }}>🙏</div>
-      <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>THANK YOU!</div>
+      <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', letterSpacing:'0.05em', color:'#0B2447', marginBottom:8 }}>THANK YOU!</div>
       <p style={{ color:'#6B7280', fontSize:14, lineHeight:1.7 }}>
         Your review has been submitted and will appear after a quick verification.
       </p>
@@ -251,7 +251,7 @@ function ReviewForm({ carpenterId, carpenterName }: { carpenterId: string; carpe
       <p style={{ fontSize:12, color:'#6B7280', textAlign:'center', marginTop:10 }}>
         Reviews appear after a quick verification by our team.
       </p>
-      <style>{`input:focus,textarea:focus{border-color:#F07316!important}`}</style>
+      <style dangerouslySetInnerHTML={{ __html: `input:focus,textarea:focus{border-color:#F07316!important}` }} />
     </div>
   );
 }
@@ -314,7 +314,7 @@ export default function CarpenterPortfolioPage() {
   if (!carp) return (
     <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', background:'#FAF8F5', flexDirection:'column', gap:16 }}>
       <div style={{ fontSize:48 }}>🔨</div>
-      <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'2rem', color:'#0B2447' }}>NOT FOUND</div>
+      <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'2rem', color:'#0B2447' }}>NOT FOUND</div>
       <Link href="/carpenters" style={{ fontSize:13, color:'#F07316', fontFamily:"'Inter',sans-serif", fontWeight:700 }}>← Back to Directory</Link>
     </div>
   );
@@ -352,7 +352,7 @@ export default function CarpenterPortfolioPage() {
                   <span style={{ fontSize:10, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'.12em', textTransform:'uppercase', background:'rgba(37,211,102,0.12)', color:'#4ADE80', border:'1px solid rgba(37,211,102,0.2)', padding:'3px 10px', borderRadius:2 }}>✓ Verified</span>
                 )}
               </div>
-              <h1 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(2rem,4vw,3rem)', letterSpacing:'.04em', color:'#0B2447', lineHeight:1, marginBottom:8 }}>{carp.name}</h1>
+              <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(2rem,4vw,3rem)', letterSpacing:'.04em', color:'#0B2447', lineHeight:1, marginBottom:8 }}>{carp.name}</h1>
               <div style={{ fontSize:13, color:'#6B7280', marginBottom:10 }}>📍 {carp.area} · {carp.experience}+ years experience</div>
               {avgRating > 0 && (
                 <div style={{ marginBottom:12, display:'flex', alignItems:'center', gap:10 }}>
@@ -376,7 +376,7 @@ export default function CarpenterPortfolioPage() {
 
             {projects.length > 0 && (
               <div style={{ background:'#FFFFFF', border:'1px solid rgba(240,115,22,0.15)', borderRadius:8, padding:'20px 28px', textAlign:'center', flexShrink:0 }}>
-                <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'2.8rem', letterSpacing:'.04em', color:'#F07316', lineHeight:1 }}>{projects.length}</div>
+                <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'2.8rem', letterSpacing:'.04em', color:'#F07316', lineHeight:1 }}>{projects.length}</div>
                 <div style={{ fontSize:10, fontFamily:"'Inter',sans-serif", fontWeight:700, letterSpacing:'.15em', textTransform:'uppercase', color:'#6B7280', marginTop:4 }}>Projects</div>
               </div>
             )}
@@ -390,7 +390,7 @@ export default function CarpenterPortfolioPage() {
           {projects.length > 0 && (
             <>
               <div className="eyebrow">Work Portfolio</div>
-              <h2 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(1.8rem,3vw,2.8rem)', letterSpacing:'.04em', color:'#0B2447', marginBottom:32 }}>COMPLETED WORK</h2>
+              <h2 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(1.8rem,3vw,2.8rem)', letterSpacing:'.04em', color:'#0B2447', marginBottom:32 }}>COMPLETED WORK</h2>
               <div className="carp-proj-grid">
                 {projects.map(p => <ProjectCard key={p.id} p={p} />)}
               </div>
@@ -400,7 +400,7 @@ export default function CarpenterPortfolioPage() {
           {/* ── REVIEWS SECTION ── */}
           <div style={{ marginTop:projects.length > 0 ? 64 : 0 }}>
             <div className="eyebrow">Customer Reviews</div>
-            <h2 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(1.8rem,3vw,2.8rem)', letterSpacing:'.04em', color:'#0B2447', marginBottom:32 }}>
+            <h2 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(1.8rem,3vw,2.8rem)', letterSpacing:'.04em', color:'#0B2447', marginBottom:32 }}>
               REVIEWS FOR {carp.name.toUpperCase()}
             </h2>
 
@@ -424,7 +424,7 @@ export default function CarpenterPortfolioPage() {
 
               {/* Right: write a review */}
               <div style={{ background:'#FFFFFF', border:'1px solid rgba(240,115,22,0.15)', borderRadius:12, padding:'28px 24px' }}>
-                <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.5rem', letterSpacing:'.05em', color:'#0B2447', marginBottom:6 }}>WRITE A REVIEW</div>
+                <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.5rem', letterSpacing:'.05em', color:'#0B2447', marginBottom:6 }}>WRITE A REVIEW</div>
                 <p style={{ fontSize:13, color:'#6B7280', marginBottom:22, lineHeight:1.6 }}>
                   Worked with {carp.name}? Share your experience to help other homeowners.
                 </p>
@@ -436,7 +436,7 @@ export default function CarpenterPortfolioPage() {
           {/* CTA */}
           <div style={{ marginTop:52, background:'linear-gradient(135deg,#FFFFFF,#19376D)', border:'1px solid rgba(240,115,22,0.2)', borderRadius:10, padding:'32px 44px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:24, flexWrap:'wrap' }}>
             <div>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.6rem', letterSpacing:'.05em', color:'#0B2447', marginBottom:6 }}>NEED A SKILLED CARPENTER?</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', letterSpacing:'.05em', color:'#0B2447', marginBottom:6 }}>NEED A SKILLED CARPENTER?</div>
               <p style={{ fontSize:13, color:'#6B7280' }}>{carp.name} uses quality materials from Karur Plywood &amp; Company.</p>
             </div>
             <div style={{ display:'flex', gap:10, flexWrap:'wrap', flexShrink:0 }}>
@@ -453,7 +453,7 @@ export default function CarpenterPortfolioPage() {
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .carp-port-pad { padding: 0 5rem; }
         .eyebrow { font-family:'Inter',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:#F07316; display:flex; align-items:center; gap:.6rem; margin-bottom:.75rem; }
         .eyebrow::before { content:''; width:20px; height:2px; background:#F07316; flex-shrink:0; }
@@ -493,7 +493,7 @@ export default function CarpenterPortfolioPage() {
           .lb-main          { height:280px; }
           .review-form-grid { grid-template-columns:1fr !important; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

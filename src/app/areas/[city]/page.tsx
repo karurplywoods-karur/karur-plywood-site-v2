@@ -121,7 +121,7 @@ export default function CityLandingPage({ params }: { params: { city: string } }
             Serving {city.name}, {city.state}
           </div>
 
-          <h1 style={{ fontFamily:"'Syne',sans-serif", fontSize:'clamp(2.8rem,5.5vw,5rem)', letterSpacing:'0.03em', color:'#F8F9FB', lineHeight:0.95, marginBottom:'1.2rem' }}>
+          <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'clamp(2.8rem,5.5vw,5rem)', letterSpacing:'0.03em', color:'#F8F9FB', lineHeight:0.95, marginBottom:'1.2rem' }}>
             PLYWOOD &amp; HARDWARE<br/>
             <span style={{ color:'#F97316' }}>IN {city.name.toUpperCase()}</span>
           </h1>
@@ -140,7 +140,7 @@ export default function CityLandingPage({ params }: { params: { city: string } }
           <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:0, border:'1px solid rgba(249,115,22,0.15)', borderRadius:8, overflow:'hidden' }} className="city-stats">
             {city.stats.map((s, i) => (
               <div key={i} style={{ padding:'1.2rem 1.5rem', borderRight: i < city.stats.length - 1 ? '1px solid rgba(249,115,22,0.15)' : 'none', background:'rgba(25,55,109,0.25)' }}>
-                <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.8rem', letterSpacing:'0.04em', color:'#F97316', lineHeight:1 }}>{s.value}</div>
+                <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.8rem', letterSpacing:'0.04em', color:'#F97316', lineHeight:1 }}>{s.value}</div>
                 <div style={{ fontSize:'0.68rem', fontFamily:"'Inter',sans-serif", fontWeight:600, letterSpacing:'0.18em', textTransform:'uppercase', color:'#7A8EA8', marginTop:4 }}>{s.label}</div>
               </div>
             ))}
@@ -179,14 +179,14 @@ export default function CityLandingPage({ params }: { params: { city: string } }
           {/* CTA */}
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:20 }} className="city-cta-grid">
             <div style={{ background:'linear-gradient(135deg,#0D2B17,#091810)', border:'1px solid rgba(37,211,102,0.2)', borderRadius:8, padding:'2rem' }}>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.5rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:8 }}>ORDER ON WHATSAPP</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.5rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:8 }}>ORDER ON WHATSAPP</div>
               <p style={{ fontSize:13, color:'rgba(255,255,255,0.55)', lineHeight:1.7, marginBottom:16 }}>
                 Send us your material list. We&apos;ll quote, confirm and arrange delivery to {city.name}.
               </p>
               <a href={`https://wa.me/${WA}?text=${waText}`} target="_blank" rel="noopener" className="btn-wa">💬 Chat on WhatsApp</a>
             </div>
             <div style={{ background:'rgba(25,55,109,0.35)', border:'1px solid rgba(249,115,22,0.15)', borderRadius:8, padding:'2rem' }}>
-              <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.5rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:8 }}>VISIT OUR SHOWROOM</div>
+              <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.5rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:8 }}>VISIT OUR SHOWROOM</div>
               <p style={{ fontSize:13, color:'#7A8EA8', lineHeight:1.7, marginBottom:16 }}>
                 We&apos;re located in Karur ({city.distance} from {city.name}). See and touch the products before buying.
               </p>
@@ -226,7 +226,7 @@ export default function CityLandingPage({ params }: { params: { city: string } }
         address: { '@type': 'PostalAddress', addressLocality: 'Karur', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
       })}} />
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .city-pad { padding: 0 5rem; }
         .city-prod-card:hover { border-color: #F97316 !important; transform: translateY(-3px); }
         .city-nearby-link:hover { color: #F97316 !important; border-color: rgba(249,115,22,0.3) !important; }
@@ -241,7 +241,7 @@ export default function CityLandingPage({ params }: { params: { city: string } }
           .city-stats { grid-template-columns: repeat(2,1fr) !important; }
           .city-prod-grid { grid-template-columns: 1fr !important; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

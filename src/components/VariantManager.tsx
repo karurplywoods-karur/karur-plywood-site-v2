@@ -495,10 +495,10 @@ export default function VariantManager({ productId, onChange }: Props) {
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
         select option { background: #1C140D; }
-      `}</style>
+      ` }} />
     </div>
   );
 }

@@ -231,7 +231,7 @@ export default function InvoicePage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -322,7 +322,7 @@ export default function InvoicePage() {
           .invoice-paper { margin: 0; box-shadow: none; padding: 12mm 12mm 10mm; }
           @page { margin: 0; size: A4 portrait; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

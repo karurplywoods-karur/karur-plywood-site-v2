@@ -619,12 +619,12 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         input:focus,select:focus,textarea:focus{border-color:#C8884A!important}
         select option{background:#1C140D}
         @media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)!important} div[style*="padding: 28px 28px"]{padding:20px!important} .enq-card{grid-template-columns:1fr!important}}
         @media(max-width:480px){.stats-grid{grid-template-columns:1fr!important}}
-      `}</style>
+      ` }} />
     </div>
   );
 }

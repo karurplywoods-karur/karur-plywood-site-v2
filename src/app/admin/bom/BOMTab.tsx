@@ -84,7 +84,7 @@ function BOMModal({ bom, onClose, onStatusChange }: {
         {/* Header */}
         <div style={{ padding: '20px 24px', borderBottom: '1px solid rgba(249,115,22,0.12)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.4rem', letterSpacing: '.05em', color: '#F8F9FB' }}>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '1.4rem', letterSpacing: '.05em', color: '#F8F9FB' }}>
               BOM REQUEST #{bom.id}
             </div>
             <div style={{ fontSize: 12, color: '#7A8EA8', marginTop: 2 }}>{timeAgo(bom.created_at)}</div>
@@ -305,7 +305,7 @@ export default function BOMTab() {
           { label: 'Converted',   value: stats.converted, color: '#4ADE80' },
         ].map(s => (
           <div key={s.label} style={{ background: 'rgba(25,55,109,0.35)', border: '1px solid rgba(249,115,22,0.15)', borderRadius: 8, padding: '16px 18px' }}>
-            <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '2.2rem', letterSpacing: '.04em', color: s.color, lineHeight: 1 }}>{s.value}</div>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '2.2rem', letterSpacing: '.04em', color: s.color, lineHeight: 1 }}>{s.value}</div>
             <div style={{ fontSize: 11, fontFamily: "'Inter', sans-serif", fontWeight: 700, letterSpacing: '.15em', textTransform: 'uppercase', color: '#7A8EA8', marginTop: 5 }}>{s.label}</div>
           </div>
         ))}
@@ -355,7 +355,7 @@ export default function BOMTab() {
       ) : filtered.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <div style={{ fontSize: 48, marginBottom: 12 }}>📋</div>
-          <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.6rem', letterSpacing: '.05em', color: '#F8F9FB', marginBottom: 6 }}>
+          <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '1.6rem', letterSpacing: '.05em', color: '#F8F9FB', marginBottom: 6 }}>
             {statusFilter === 'all' ? 'NO BOM REQUESTS YET' : `NO ${statusFilter.toUpperCase()} REQUESTS`}
           </div>
           <p style={{ color: '#7A8EA8', fontSize: 13 }}>
@@ -442,9 +442,9 @@ export default function BOMTab() {
         />
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes bomPulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
-      `}</style>
+      ` }} />
     </div>
   );
 }

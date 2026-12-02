@@ -114,7 +114,7 @@ export default function WhatsAppWidget() {
         }
       </button>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* ── PANEL ── */
         .wa-panel {
           position: fixed; bottom: 90px; right: 28px; z-index: 9998;
@@ -254,7 +254,7 @@ export default function WhatsAppWidget() {
           0%,100% { transform: translateY(0); }
           50%      { transform: translateY(-7px); }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

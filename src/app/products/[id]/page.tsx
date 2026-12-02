@@ -357,7 +357,7 @@ export default async function ProductDetailPage({ params }: { params: { id: stri
         </section>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .pd-pad { padding-left:48px; padding-right:48px; }
         .pd-grid { display: grid; grid-template-columns: 1fr 1fr 260px; gap: 40px; align-items: start; }
         .pd-delivery-block { background: #FAF8F5; border: 1px solid #E5E1DC; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
@@ -381,11 +381,11 @@ export default async function ProductDetailPage({ params }: { params: { id: stri
 
         .pd-related-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 
-        @media(max-width:1150px){ .pd-grid { grid-template-columns: 1fr 1fr !important; } .pd-delivery { grid-column: span 2; display: flex !important; gap: 12px; flex-wrap: wrap; } .pd-delivery-block { flex: 1; min-width: 180px; } }
+        @media(max-width:1150px){ .pd-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; } .pd-delivery { grid-column: span 2; display: flex !important; gap: 12px; flex-wrap: wrap; } .pd-delivery-block { flex: 1; min-width: 180px; } }
         @media(max-width:900px){ .pd-desc-grid { grid-template-columns: 1fr !important; } .pd-desc-img { display: none; } .pd-related-grid { grid-template-columns: repeat(3,1fr) !important; } .pd-feature-inner { grid-template-columns: repeat(2,1fr) !important; } }
-        @media(max-width:768px){ .pd-grid { grid-template-columns: 1fr !important; } .pd-delivery { display: grid !important; grid-template-columns: 1fr 1fr !important; } }
+        @media(max-width:768px){ .pd-grid { grid-template-columns: minmax(0,1fr) !important; gap: 24px !important; } .pd-delivery { grid-column: auto !important; display: grid !important; grid-template-columns: 1fr 1fr !important; } }
         @media(max-width:640px){ .pd-pad { padding-left:16px !important; padding-right:16px !important; } .pd-related-grid { grid-template-columns: repeat(2,1fr) !important; } }
-      `}</style>
+      ` }} />
     </>
   );
 }

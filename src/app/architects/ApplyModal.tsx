@@ -36,14 +36,14 @@ export default function ArchitectApplyModal() {
             {done ? (
               <div style={{ textAlign:'center', padding:'28px 0' }}>
                 <div style={{ fontSize:48, marginBottom:12 }}>✅</div>
-                <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'2rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:8 }}>APPLICATION RECEIVED!</div>
+                <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'2rem', letterSpacing:'0.05em', color:'#F8F9FB', marginBottom:8 }}>APPLICATION RECEIVED!</div>
                 <p style={{ color:'#7A8EA8', fontSize:14, lineHeight:1.7, marginBottom:20 }}>We&apos;ll review your portfolio and contact you within 24 hours to set up your listing.</p>
                 <button onClick={()=>{setOpen(false);setDone(false);}} className="btn-p" style={{border:'none',cursor:'pointer'}}>Close</button>
               </div>
             ) : (
               <>
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:24 }}>
-                  <div style={{ fontFamily:"'Syne',sans-serif", fontSize:'1.6rem', letterSpacing:'0.05em', color:'#F8F9FB' }}>JOIN AS AN ARCHITECT</div>
+                  <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.6rem', letterSpacing:'0.05em', color:'#F8F9FB' }}>JOIN AS AN ARCHITECT</div>
                   <button onClick={()=>setOpen(false)} style={{ background:'none', border:'1px solid rgba(249,115,22,0.2)', borderRadius:4, color:'#7A8EA8', padding:'4px 10px', cursor:'pointer', fontFamily:"'Inter',sans-serif", fontSize:12 }}>✕</button>
                 </div>
                 <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14, marginBottom:14 }}>
@@ -83,7 +83,7 @@ export default function ArchitectApplyModal() {
                 <p style={{ fontSize:12, color:'#7A8EA8', textAlign:'center', marginTop:10 }}>Free listing. We&apos;ll call you to verify and set up your portfolio.</p>
               </>
             )}
-            <style>{`input:focus,select:focus,textarea:focus{border-color:#F97316!important} select option{background:#0d1f3a}`}</style>
+            <style dangerouslySetInnerHTML={{ __html: `input:focus,select:focus,textarea:focus{border-color:#F97316!important} select option{background:#0d1f3a}` }} />
           </div>
         </div>
       )}

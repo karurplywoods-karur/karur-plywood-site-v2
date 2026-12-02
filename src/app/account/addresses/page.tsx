@@ -238,7 +238,7 @@ export default function AddressesPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .addr-layout { display: grid; grid-template-columns: 240px 1fr 260px; gap: 24px; align-items: start; }
         .addr-card { background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(11,36,71,0.05); }
         .addr-row { display: flex; gap: 16px; align-items: flex-start; }
@@ -259,7 +259,7 @@ export default function AddressesPage() {
         @media(max-width:1150px){ .addr-layout { grid-template-columns: 200px 1fr; } .addr-layout > aside { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; } }
         @media(max-width:768px){ .addr-layout { grid-template-columns: 1fr; } .addr-layout > aside { grid-template-columns: 1fr; } .addr-layout > :first-child { display: none; } .addr-row { flex-direction: column; } }
         @media(max-width:640px){ .addr-pad { padding-left: 16px !important; padding-right: 16px !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

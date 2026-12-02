@@ -109,7 +109,7 @@ export default function NotFoundPage() {
 
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .nf-quick-link {
           display: block;
           padding: 11px 14px;
@@ -127,7 +127,7 @@ export default function NotFoundPage() {
           border-color: rgba(249,115,22,0.35);
           color: #F8F9FB;
         }
-      `}</style>
+      ` }} />
     </main>
   );
 }

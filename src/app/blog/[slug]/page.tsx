@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .blog-content h2{font-family:'Inter',sans-serif;font-size:1.35rem;font-weight:700;color:#0B2447;margin:32px 0 14px;line-height:1.25}
         .blog-content h3{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:700;color:#F07316;margin:24px 0 10px}
         .blog-content p{margin-bottom:16px;font-size:15px;line-height:1.85;color:#374151}
@@ -164,7 +164,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         .post-expert-btn { display: inline-flex; align-items: center; padding: 10px 18px; background: #F07316; color: #FFFFFF; border-radius: 6px; font-family: 'Inter',sans-serif; font-weight: 700; font-size: 12px; text-decoration: none; }
         @media(max-width:900px){ .post-layout { grid-template-columns: 1fr !important; } }
         @media(max-width:640px){ .post-pad { padding-left:16px !important; padding-right:16px !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

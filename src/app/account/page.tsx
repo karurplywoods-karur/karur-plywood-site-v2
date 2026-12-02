@@ -133,7 +133,7 @@ export default function AccountPage() {
 }
 
 function AccStyles() {
-  return <style>{`
+  return <style dangerouslySetInnerHTML={{ __html: `
     .account-page { min-height:100vh; background:#070F1F; padding:80px 0 60px; }
     .account-inner { max-width:900px; margin:0 auto; padding:32px 48px; }
 
@@ -171,7 +171,7 @@ function AccStyles() {
     .order-date { font-size:11px; color:#7A8EA8; margin-bottom:2px; }
     .order-items-preview { font-size:11px; color:#7A8EA8; }
     .order-card-right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
-    .order-total { font-family:'Space Grotesk',sans-serif; font-size:1.2rem; color:#F97316; letter-spacing:.03em; }
+    .order-total { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.2rem; color:#F97316; letter-spacing:.03em; }
     .order-status-badge { font-family:'Inter',sans-serif; font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:3px 9px; border-radius:2px; }
 
     @media(max-width:768px){
@@ -181,5 +181,5 @@ function AccStyles() {
     @media(max-width:480px){
       .account-nav-grid { grid-template-columns:1fr 1fr !important; }
     }
-  `}</style>;
+  ` }} />;
 }

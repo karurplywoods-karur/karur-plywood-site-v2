@@ -93,7 +93,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .ct-hero { position: relative; border-radius: 14px; overflow: hidden; height: 260px; display: flex; align-items: flex-end; margin-bottom: 28px; }
         .ct-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,36,71,0.88) 0%, rgba(11,36,71,0.4) 60%, transparent 100%); z-index: 1; }
         .ct-hero-copy { position: relative; z-index: 2; padding: 28px 32px; }
@@ -106,7 +106,7 @@ export default function ContactPage() {
         .ct-feature-strip { display: flex; flex-wrap: wrap; gap: 24px; background: #FFFFFF; border: 1px solid #E5E1DC; border-radius: 10px; padding: 18px 24px; }
         @media(max-width:1100px){ .ct-info-grid { grid-template-columns: repeat(2,1fr); } .ct-form-map-grid { grid-template-columns: 1fr; } }
         @media(max-width:640px){ .ct-pad { padding-left:16px !important; padding-right:16px !important; } .ct-info-grid { grid-template-columns: 1fr; } .ct-hero-copy { padding: 20px; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

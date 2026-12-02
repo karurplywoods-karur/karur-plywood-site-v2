@@ -356,10 +356,10 @@ export default function CategoriesPage() {
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         input:focus,select:focus,textarea:focus { border-color:#C8884A !important; }
         select option { background:#1C140D; }
-      `}</style>
+      ` }} />
     </div>
   );
 }

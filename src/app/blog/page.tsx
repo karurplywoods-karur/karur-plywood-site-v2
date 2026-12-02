@@ -183,7 +183,7 @@ export default async function BlogPage({ searchParams }: { searchParams: { page?
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .blog-ask-card { display: flex; gap: 10px; align-items: center; background: #FFF4ED; border: 1px solid rgba(240,115,22,0.25); border-radius: 10px; padding: 12px 18px; text-decoration: none; }
         .blog-layout { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; }
         .blog-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid #E5E1DC; margin-bottom: 18px; }
@@ -212,7 +212,7 @@ export default async function BlogPage({ searchParams }: { searchParams: { page?
         .blog-ask-btn { display: inline-flex; align-items: center; padding: 11px 22px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #16a34a; border-radius: 6px; font-family: 'Inter',sans-serif; font-weight: 700; font-size: 13px; text-decoration: none; }
         @media(max-width:1000px){ .blog-layout { grid-template-columns: 1fr !important; } .blog-grid { grid-template-columns: repeat(2,1fr) !important; } }
         @media(max-width:640px){ .blog-pad { padding-left:16px !important; padding-right:16px !important; } .blog-grid { grid-template-columns: 1fr !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

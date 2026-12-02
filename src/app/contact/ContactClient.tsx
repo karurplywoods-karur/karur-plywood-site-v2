@@ -335,7 +335,7 @@ export default function ContactClient() {
         </div>
       </section>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* ── LAYOUT ── */
         .contact-container {
           max-width: 1140px;
@@ -933,7 +933,7 @@ export default function ContactClient() {
           .contact-hero { padding-top: calc(58px + 40px); padding-bottom: 40px; }
           .wa-chips { gap: 6px; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 }

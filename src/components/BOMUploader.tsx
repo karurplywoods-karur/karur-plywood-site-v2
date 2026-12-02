@@ -105,7 +105,7 @@ export default function BOMUploader() {
         <div>
           <div className="bom-header">
             <div style={{ fontSize: 40, marginBottom: 12 }}>📋</div>
-            <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.8rem', letterSpacing: '0.05em', color: '#0B2447', marginBottom: 6 }}>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '1.8rem', letterSpacing: '0.05em', color: '#0B2447', marginBottom: 6 }}>
               UPLOAD YOUR MATERIAL LIST
             </div>
             <p style={{ fontSize: 13, color: '#6B7280', lineHeight: 1.7, maxWidth: 400, margin: '0 auto' }}>
@@ -247,7 +247,7 @@ export default function BOMUploader() {
       {step === 'done' && (
         <div style={{ textAlign: 'center', padding: '40px 20px' }}>
           <div style={{ fontSize: 64, marginBottom: 20 }}>✅</div>
-          <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '2rem', letterSpacing: '0.05em', color: '#0B2447', marginBottom: 10 }}>
+          <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '2rem', letterSpacing: '0.05em', color: '#0B2447', marginBottom: 10 }}>
             REQUEST RECEIVED!
           </div>
           <p style={{ color: '#6B7280', fontSize: 15, lineHeight: 1.8, marginBottom: 6 }}>
@@ -266,7 +266,7 @@ export default function BOMUploader() {
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .bom-wrap {
           padding: 32px;
           background: #FAF8F5;
@@ -326,7 +326,7 @@ export default function BOMUploader() {
         @keyframes bomSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         input:focus, textarea:focus { border-color: #F07316 !important; }
         @media(max-width:600px){ .bom-wrap { padding: 20px; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

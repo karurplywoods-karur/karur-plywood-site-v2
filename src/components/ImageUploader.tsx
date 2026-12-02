@@ -222,13 +222,13 @@ export default function ImageUploader({ value, onChange, folder = 'products', la
         </div>
       )}
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         input[type="text"]:focus { border-color: #C8884A !important; }
         @keyframes pulse-bar {
           0%, 100% { opacity: 1; }
           50%       { opacity: 0.6; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

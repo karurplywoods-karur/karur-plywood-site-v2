@@ -423,7 +423,7 @@ export default function Navbar() {
 
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* ── Shell ───────────────────────────────────────────── */
         .kp-nav, .kp-nav.kp-nav--scrolled { display:block; padding:0 !important; height:auto; }
         .kp-nav { position:fixed; top:0; left:0; right:0; z-index:500; background:#fff; border-bottom:1px solid #E5E1DC; box-shadow:0 1px 0 rgba(11,36,71,.03); transition:box-shadow .3s; }
@@ -456,7 +456,8 @@ export default function Navbar() {
 
         .kp-m-search { background:#0B2447; padding:0 1rem 10px; }
         .kp-m-loc { background:#FAF8F5; border-bottom:1px solid #E5E1DC; padding:0 1rem; height:32px; align-items:center; }
-        .kp-m-loc { display:flex; }
+        .kp-m-loc { display:flex; overflow:hidden; transition:height .2s, border-color .2s; }
+        .kp-nav--scrolled .kp-m-loc { height:0; border-bottom-color:transparent; }
         .kp-m-search { display:block; }
         .kp-navrow { display:none; }
 
@@ -552,7 +553,7 @@ export default function Navbar() {
           .kp-mega { position:absolute; left:0; right:0; top:100%; background:#fff; border-top:1px solid #E5E1DC; box-shadow:0 18px 40px rgba(11,36,71,.16); z-index:650; }
           .kp-mega-in { max-width:1400px; margin:0 auto; padding:22px 2rem 26px; }
           .kp-mega-head { display:flex; align-items:baseline; justify-content:space-between; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid #F1EEE9; }
-          .kp-mega-title { font-family:'Syne','Inter',sans-serif; font-size:1.1rem; font-weight:700; color:#0B2447; }
+          .kp-mega-title { font-family:'Plus Jakarta Sans','Inter',sans-serif; font-size:1.1rem; font-weight:700; color:#0B2447; }
           .kp-mega-all { font-family:'Inter',sans-serif; font-size:.78rem; font-weight:700; color:#F07316; text-decoration:none; }
           .kp-mega-cols { display:grid; grid-template-columns:repeat(4,1fr); gap:4px 24px; }
           .kp-mega-item { padding:9px 10px; border-radius:6px; font-family:'Inter',sans-serif; font-size:.86rem; font-weight:500; color:#374151; text-decoration:none; }
@@ -568,8 +569,9 @@ export default function Navbar() {
           .kp-act-wish { display:none; }
           .kp-mega-cols { grid-template-columns:repeat(3,1fr); }
         }
-        @media(max-width:480px){ .kp-logo .logo-type .l1 { font-size:.95rem !important; } }
-      `}</style>
+        @media(max-width:480px){ .kp-logo .logo-type .l1 { font-size:.95rem !important; } .kp-main { gap:8px; padding:0 .6rem; } .kp-logo svg { width:26px; height:26px; } }
+        @media(max-width:360px){ .kp-logo .logo-type .l2 { display:none; } .kp-logo .logo-type .l1 { font-size:.85rem !important; } }
+      ` }} />
     </>
   );
 }

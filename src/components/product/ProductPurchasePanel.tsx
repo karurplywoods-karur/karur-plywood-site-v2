@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/lib/CartContext';
 import { CONTACT } from '@/lib/contact';
@@ -14,7 +14,7 @@ function variantLabel(variant: ProductVariant) {
 }
 
 function formatPrice(value: number | null | undefined) {
-  return value ? `Rs.${value.toLocaleString('en-IN')}` : 'Contact for price';
+  return value ? `₹${value.toLocaleString('en-IN')}` : 'Contact for price';
 }
 
 export default function ProductPurchasePanel({ product }: { product: Product }) {
@@ -29,6 +29,22 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
   const picker = useMemo(() => buildPicker(variants), [variants]);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+
+  // Phone: when the real Add-to-Cart buttons are off-screen, show a sticky bar with price + buttons
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const [barOn, setBarOn] = useState(false);
+  useEffect(() => {
+    const el = actionsRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => setBarOn(!entry.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!barOn) return;
+    document.body.classList.add('has-buybar');
+    return () => document.body.classList.remove('has-buybar');
+  }, [barOn]);
 
   const price = selected?.price ?? product.price;
   const mrp = selected?.mrp ?? product.mrp;
@@ -66,7 +82,7 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
           {selected?.stock_quantity ? ` / ${selected.stock_quantity} available` : ''}
         </div>
         {hasMrp && price && mrp && (
-          <div className="saving">You save Rs.{(mrp - price).toLocaleString('en-IN')} on this order</div>
+          <div className="saving">You save ₹{(mrp - price).toLocaleString('en-IN')} on this order</div>
         )}
       </div>
 
@@ -126,7 +142,7 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
         </div>
       )}
 
-      <div className="actions">
+      <div className="actions" ref={actionsRef}>
         <div className="qty-row">
           <div className="qty-stepper">
             <button type="button" onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Decrease quantity">−</button>
@@ -148,7 +164,42 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
         )}
       </div>
 
+      {/* Sticky buy bar (phones only) */}
+      <div className={`buybar${barOn ? ' buybar--on' : ''}`} aria-hidden={!barOn}>
+        <div className="buybar-price">
+          <span className="buybar-amt">{formatPrice(price)}</span>
+          <span className="buybar-sub">
+            {[discount ? `${discount}% off` : '', picker.groups.map(g => (selected?.[g.field] || '').toString().trim()).filter(Boolean).join(' · ')].filter(Boolean).join(' · ') || (product.unit ? `per ${product.unit.replace(/^per\s+/i, '')}` : '')}
+          </span>
+        </div>
+        <button type="button" className="buybar-add" onClick={addToCart} disabled={!inStock}>
+          {!inStock ? 'Out of stock' : added ? '✓ Added' : 'Add to Cart'}
+        </button>
+        {inStock && (
+          <button type="button" className="buybar-buy" onClick={buyNow}>{needsVerification ? 'Reserve' : 'Buy Now'}</button>
+        )}
+      </div>
+
       <style jsx>{`
+        .buybar { display: none; }
+        @media (max-width: 768px) {
+          .buybar {
+            display: flex; align-items: center; gap: 8px;
+            position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
+            background: #fff; border-top: 1px solid #E5E1DC; box-shadow: 0 -6px 20px rgba(11,36,71,.12);
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            transform: translateY(100%); visibility: hidden;
+            transition: transform .25s ease, visibility 0s linear .25s;
+          }
+          .buybar--on { transform: none; visibility: visible; transition: transform .25s ease; }
+          .buybar-price { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+          .buybar-amt { font-family: var(--f-num); font-weight: 800; font-size: 1.12rem; color: #0B2447; white-space: nowrap; }
+          .buybar-sub { font-family: 'Inter', sans-serif; font-size: 11px; color: #16A34A; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .buybar-add, .buybar-buy { height: 44px; border-radius: 8px; font-family: var(--f-display); font-weight: 700; font-size: 13px; padding: 0 14px; cursor: pointer; white-space: nowrap; }
+          .buybar-add { background: #F97316; color: #fff; border: none; }
+          .buybar-add:disabled { background: #D1CBC2; cursor: not-allowed; }
+          .buybar-buy { background: #fff; color: #0B2447; border: 1.5px solid #0B2447; }
+        }
         .purchase-panel {
           display: flex;
           flex-direction: column;
@@ -234,7 +285,7 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
           letter-spacing: .06em;
         }
         .price {
-          font-family: 'Space Grotesk', sans-serif;
+          font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: 2.8rem;
           color: #F07316;
           letter-spacing: .03em;

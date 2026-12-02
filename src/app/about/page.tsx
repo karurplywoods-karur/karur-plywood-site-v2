@@ -56,7 +56,7 @@ export default function AboutPage() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
               {[['25+', 'Years of Experience'], ['500+', 'Happy Clients'], ['500+', 'Products'], ['3', 'Districts Served']].map(([n, l]) => (
                 <div key={l} style={{ borderLeft: '2px solid #E5E1DC', paddingLeft: 12 }}>
-                  <div style={{ fontFamily: "'Syne',sans-serif", fontSize: '1.7rem', color: '#F07316' }}>{n}</div>
+                  <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '1.7rem', color: '#F07316' }}>{n}</div>
                   <div style={{ fontSize: 11.5, color: '#6B7280' }}>{l}</div>
                 </div>
               ))}
@@ -120,7 +120,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .ab-hero { position: relative; border-radius: 14px; overflow: hidden; height: 300px; display: flex; align-items: flex-end; margin-bottom: 40px; }
         .ab-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,36,71,0.9) 0%, rgba(11,36,71,0.5) 60%, transparent 100%); z-index: 1; }
         .ab-hero-copy { position: relative; z-index: 2; padding: 32px; }
@@ -135,7 +135,7 @@ export default function AboutPage() {
         .ab-brand-chip { padding: 12px 22px; background: #FAF8F5; border: 1px solid #E5E1DC; border-radius: 8px; font-family: 'Inter',sans-serif; font-weight: 800; font-size: 13px; color: #0B2447; }
         @media(max-width:900px){ .ab-story-grid { grid-template-columns: 1fr !important; } .ab-drives-grid { grid-template-columns: repeat(2,1fr) !important; } .ab-strength-grid { grid-template-columns: 1fr !important; } }
         @media(max-width:640px){ .ab-pad { padding-left:16px !important; padding-right:16px !important; } .ab-hero-copy { padding: 20px; } .ab-drives-grid { grid-template-columns: 1fr !important; } }
-      `}</style>
+      ` }} />
     </div>
   );
 }

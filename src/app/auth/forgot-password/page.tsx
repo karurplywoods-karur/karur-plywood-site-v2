@@ -53,12 +53,12 @@ export default function ForgotPasswordPage() {
           </>
         )}
       </div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .auth-page{min-height:100vh;background:linear-gradient(160deg,#040d1a,#070F1F);display:flex;align-items:center;justify-content:center;padding:80px 20px}
         .auth-card{width:100%;max-width:420px;background:rgba(25,55,109,0.25);border:1px solid rgba(249,115,22,0.18);border-radius:14px;padding:40px 36px}
         .auth-logo{text-align:center;margin-bottom:24px}
         .auth-logo-mark{font-size:32px;margin-bottom:4px}
-        .auth-logo-text{font-family:'Syne',sans-serif;font-size:1.3rem;letter-spacing:.12em;color:#F8F9FB}
+        .auth-logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;letter-spacing:.12em;color:#F8F9FB}
         .auth-title{font-family:'Inter',sans-serif;font-size:1.3rem;font-weight:700;color:#F8F9FB;text-align:center;margin-bottom:6px}
         .auth-sub{font-size:13px;color:#7A8EA8;text-align:center;margin-bottom:20px;line-height:1.6}
         .auth-error{background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3);border-radius:6px;padding:10px 14px;font-size:13px;color:#FCA5A5;margin-bottom:16px}
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
         .auth-btn-primary:disabled{opacity:0.6;cursor:not-allowed}
         .auth-switch{text-align:center;font-size:13px;color:#7A8EA8}
         .auth-link{color:#F97316;text-decoration:none;font-weight:600}
-      `}</style>
+      ` }} />
     </div>
   );
 }
